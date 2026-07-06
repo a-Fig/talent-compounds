@@ -1,4 +1,4 @@
-# Photo Credits
+﻿# Photo Credits
 
 All photos sourced from Pexels (images.pexels.com), free for commercial use, no attribution required.
 
@@ -53,8 +53,8 @@ All photos sourced from Pexels (images.pexels.com), free for commercial use, no 
 | studio-03.jpg | https://www.pexels.com/photo/luxury-room-in-house-27165072/ |
 | studio-04.jpg | https://www.pexels.com/photo/cabinet-in-cosmetic-store-13068374/ |
 
-No generated fallbacks were needed — all 36 slots were filled with real sourced photography from Pexels.
+No generated fallbacks were needed â€” all 36 slots were filled with real sourced photography from Pexels.
 
 ## Brand audit (2026-07-06)
 
-14 images flagged off-brief (cold/blue casts, garish graphic backgrounds, wrong subject, or novelty nail art clashing with the warm tan/champagne-gold luxury palette) were replaced: portrait-04, portrait-06, nails-01, nails-02, nails-03, nails-04, nails-08, nails-10, nails-16, nails-19, nails-20, nails-24, studio-01, studio-03. The nails-21 credit line was also corrected to match the file's actual content (a red/white/gold manicure, not wedding rings/watch as originally labeled) — the image itself was not replaced.
+14 images flagged off-brief (cold/blue casts, garish graphic backgrounds, wrong subject, or novelty nail art clashing with the warm tan/champagne-gold luxury palette) were replaced: portrait-04, portrait-06, nails-01, nails-02, nails-03, nails-04, nails-08, nails-10, nails-16, nails-19, nails-20, nails-24, studio-01, studio-03. The nails-21 credit line was also corrected to match the file's actual content (a red/white/gold manicure, not wedding rings/watch as originally labeled) â€” the image itself was not replaced.
