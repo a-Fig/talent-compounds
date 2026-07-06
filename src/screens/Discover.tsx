@@ -157,7 +157,7 @@ export function Discover() {
                   i > 0 ? "border-t border-ink/10" : ""
                 }`}
               >
-                <Avatar src={c.avatar} alt={c.name} size="lg" />
+                <Avatar src={c.avatar} alt="" size="lg" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <p className="font-semibold text-sm text-ink truncate">{c.name}</p>

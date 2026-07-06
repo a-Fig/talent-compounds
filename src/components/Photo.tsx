@@ -23,9 +23,19 @@ export function Photo({
   const [errored, setErrored] = useState(false);
   const showFallback = !src || errored;
 
+  // Width defaults to full-bleed (the common case: cover photos, portfolio
+  // grid tiles, carousel slides). Callers that need a fixed size (avatars,
+  // thumbnails) pass an explicit w-* in className, which must win over this
+  // default — so it's applied first and any caller width class is appended
+  // after, ensuring Tailwind's generated stylesheet order doesn't let the
+  // default clobber an explicit size.
+  const hasExplicitWidth = /(^|\s)w-(?!full\b)\S/.test(className);
+
   return (
     <div
-      className={`relative w-full overflow-hidden ${rounded} ${className}`.trim()}
+      className={`relative overflow-hidden ${
+        hasExplicitWidth ? "" : "w-full"
+      } ${rounded} ${className}`.trim()}
       style={{ aspectRatio }}
     >
       {showFallback ? (

@@ -42,15 +42,15 @@ export function StepPayment({ service, dateTimeLabel, platformFeeRate }: StepPay
         <Card>
           <div className="flex items-center justify-between text-sm py-1.5">
             <span className="text-taupe">Service Price</span>
-            <span className="text-ink tabular-nums">{formatUSD(service.price)}</span>
+            <span className="text-ink tabular-nums">{formatUSD(service.price, { cents: true })}</span>
           </div>
           <div className="flex items-center justify-between text-sm py-1.5">
             <span className="text-taupe">Platform Fee</span>
-            <span className="text-ink tabular-nums">{formatUSD(platformFee)}</span>
+            <span className="text-ink tabular-nums">{formatUSD(platformFee, { cents: true })}</span>
           </div>
           <div className="flex items-center justify-between text-base py-2.5 mt-1 border-t border-ink/10 font-bold text-ink">
             <span>Total</span>
-            <span className="tabular-nums">{formatUSD(total)}</span>
+            <span className="tabular-nums">{formatUSD(total, { cents: true })}</span>
           </div>
         </Card>
       </div>

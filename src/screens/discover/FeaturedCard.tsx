@@ -19,15 +19,23 @@ export function FeaturedCard({ creator, saved, onToggleSave, onOpen }: FeaturedC
       className="flex-shrink-0 snap-start text-left"
       style={{ width: "72%" }}
     >
-      <button
+      <div
         onClick={onOpen}
-        className="block w-full text-left active:scale-[0.98] transition-transform motion-reduce:transition-none"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onOpen();
+          }
+        }}
+        role="link"
+        tabIndex={0}
         aria-label={`View ${creator.name}'s profile`}
+        className="block w-full text-left cursor-pointer active:scale-[0.98] transition-transform motion-reduce:transition-none"
       >
         <div className="relative w-full">
           <Photo
             src={creator.coverPhotos[0]}
-            alt={`${creator.name} — ${creator.city}`}
+            alt=""
             aspectRatio="4/3"
             rounded="rounded-2xl"
             className="shadow-soft-sm"
@@ -67,7 +75,7 @@ export function FeaturedCard({ creator, saved, onToggleSave, onOpen }: FeaturedC
           </p>
           <Stars rating={creator.rating} className="mt-1" />
         </div>
-      </button>
+      </div>
     </div>
   );
 }

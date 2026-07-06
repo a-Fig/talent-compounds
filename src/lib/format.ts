@@ -1,8 +1,16 @@
-export function formatUSD(amount: number): string {
+export interface FormatUSDOptions {
+  /** Force exactly two decimal places (e.g. "$180.00") instead of the
+   * default whole-dollar-when-round behavior. Used by the payment
+   * breakdown, which always shows cents per the design spec. */
+  cents?: boolean;
+}
+
+export function formatUSD(amount: number, options?: FormatUSDOptions): string {
+  const forceCents = options?.cents ?? false;
   return amount.toLocaleString("en-US", {
     style: "currency",
     currency: "USD",
-    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
+    minimumFractionDigits: forceCents || amount % 1 !== 0 ? 2 : 0,
     maximumFractionDigits: 2,
   });
 }

@@ -87,7 +87,7 @@ export function Dashboard() {
             {creator?.name ?? "Creator"}
           </h1>
         </div>
-        <Avatar src={creator?.avatar} alt={creator?.name ?? "Creator"} size="md" />
+        <Avatar src={creator?.avatar} alt="" size="md" />
       </div>
 
       {/* Tabs */}

@@ -1,4 +1,15 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
+
+// React 18's DOM typings don't yet include the `inert` boolean attribute, so
+// this augmentation lets us set it as a normal JSX prop below. `inert` marks
+// an entire subtree as non-interactive and out of the accessibility tree in
+// one shot — it removes focusability and click-through without having to
+// hand-manage tabindex on every descendant.
+declare module "react" {
+  interface HTMLAttributes<T> {
+    inert?: "" | boolean;
+  }
+}
 
 export interface SheetProps {
   open: boolean;
@@ -20,6 +31,8 @@ export interface SheetProps {
  * single-column shell) and locks background scroll while open.
  */
 export function Sheet({ open, onClose, title, titleStyle = "serif", children, footer }: SheetProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!open) return;
     const original = document.body.style.overflow;
@@ -29,9 +42,74 @@ export function Sheet({ open, onClose, title, titleStyle = "serif", children, fo
     };
   }, [open]);
 
+  // Make everything behind the sheet inert while open: not clickable
+  // (including programmatic .click()/.focus() calls, which z-index alone
+  // does not stop), not Tab-reachable, and hidden from the accessibility
+  // tree. Applied to every sibling of the sheet's root node rather than a
+  // single "app content" wrapper, since Sheet is rendered inline alongside
+  // other screen content rather than through a portal.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || !el.parentElement) return;
+    if (!open) return;
+
+    const siblings = Array.from(el.parentElement.children).filter((n) => n !== el);
+    siblings.forEach((n) => n.setAttribute("inert", ""));
+    return () => {
+      siblings.forEach((n) => n.removeAttribute("inert"));
+    };
+  }, [open]);
+
+  // Basic focus trap: on open, move focus into the sheet; on Tab/Shift+Tab
+  // at the edges, wrap around instead of escaping to (inert, but
+  // belt-and-suspenders) content outside. Escape closes, matching standard
+  // dialog behavior.
+  useEffect(() => {
+    if (!open) return;
+    const el = rootRef.current;
+    if (!el) return;
+
+    const getFocusable = () =>
+      Array.from(
+        el.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((n) => !n.hasAttribute("disabled") && n.getAttribute("aria-hidden") !== "true");
+
+    const focusable = getFocusable();
+    (focusable[0] ?? el).focus();
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      const items = getFocusable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open, onClose]);
+
   return (
     <div
-      className={`fixed inset-0 z-50 mx-auto max-w-app bg-tan flex flex-col transition-transform duration-300 ease-out ${
+      ref={rootRef}
+      tabIndex={-1}
+      className={`fixed inset-0 z-50 mx-auto max-w-app bg-tan flex flex-col transition-transform duration-300 ease-out outline-none ${
         open ? "translate-y-0" : "translate-y-full pointer-events-none"
       }`}
       role="dialog"

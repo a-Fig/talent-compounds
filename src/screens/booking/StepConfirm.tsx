@@ -80,7 +80,7 @@ export function StepConfirm({
 
         <div className="flex items-center justify-between text-base py-2.5 font-bold text-ink">
           <span>Total</span>
-          <span className="tabular-nums">{formatUSD(total)}</span>
+          <span className="tabular-nums">{formatUSD(total, { cents: true })}</span>
         </div>
       </Card>
     </div>

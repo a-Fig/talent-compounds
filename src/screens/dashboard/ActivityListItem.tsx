@@ -17,7 +17,7 @@ export function ActivityListItem({ row, showDivider }: ActivityListItemProps) {
       }`}
     >
       <div className="w-12 h-12 flex-shrink-0">
-        <Photo src={row.photo} alt={row.label} aspectRatio="1/1" rounded="rounded-xl" />
+        <Photo src={row.photo} alt="" aspectRatio="1/1" rounded="rounded-xl" />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-ink truncate">{row.label}</p>
