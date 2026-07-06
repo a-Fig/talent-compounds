@@ -1,0 +1,73 @@
+import type { DashboardData } from "./types";
+
+// Read-only vignette data for Luna Nguyen's creator dashboard.
+export const lunaDashboard: DashboardData = {
+  creatorId: "luna-nguyen",
+  totalEarnings: 8642,
+  followers: 2341,
+  designSales: 2310,
+  teachingRevenue: 3120,
+  deltas: {
+    totalEarnings: 0.18,
+    followers: 0.12,
+    designSales: 0.25,
+    teachingRevenue: 0.22,
+  },
+  rangeLabel: "May 1 – May 31, 2024",
+  earningsSeries: [
+    { date: "May 1", value: 5200 },
+    { date: "May 4", value: 5450 },
+    { date: "May 7", value: 5300 },
+    { date: "May 10", value: 5900 },
+    { date: "May 13", value: 6250 },
+    { date: "May 16", value: 6100 },
+    { date: "May 19", value: 6800 },
+    { date: "May 22", value: 7300 },
+    { date: "May 25", value: 7650 },
+    { date: "May 27", value: 8000 },
+    { date: "May 29", value: 8400 },
+    { date: "May 31", value: 8990 },
+  ],
+  recentActivity: [
+    {
+      id: "act-1",
+      label: "Design Sale — Gold Veil Set",
+      amount: 65.0,
+      source: "Online Store",
+      photo: "/photos/nails-07.jpg",
+      kind: "sale",
+    },
+    {
+      id: "act-2",
+      label: "Booking Completed — 3D Artistry Set",
+      amount: 180.0,
+      source: "Luna Nguyen Studio",
+      photo: "/photos/nails-01.jpg",
+      kind: "booking",
+    },
+    {
+      id: "act-3",
+      label: "Course Enrollment — 3D Sculpting Masterclass",
+      amount: 129.0,
+      source: "Online Store",
+      photo: "/photos/nails-08.jpg",
+      kind: "course",
+    },
+    {
+      id: "act-4",
+      label: "Client Tip",
+      amount: 25.0,
+      source: "The Compound Studio",
+      photo: "/photos/nails-02.jpg",
+      kind: "tip",
+    },
+    {
+      id: "act-5",
+      label: "Product Sale — Press-On Refill Kit",
+      amount: 38.0,
+      source: "Online Store",
+      photo: "/photos/nails-05.jpg",
+      kind: "product",
+    },
+  ],
+};

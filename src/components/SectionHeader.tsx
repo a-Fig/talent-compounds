@@ -1,0 +1,36 @@
+import React from "react";
+
+export interface SectionHeaderProps {
+  title: string;
+  onSeeAll?: () => void;
+  seeAllHref?: string;
+  className?: string;
+}
+
+export function SectionHeader({ title, onSeeAll, seeAllHref, className = "" }: SectionHeaderProps) {
+  const showSeeAll = Boolean(onSeeAll || seeAllHref);
+
+  return (
+    <div className={`flex items-center justify-between ${className}`.trim()}>
+      <h2 className="font-serif text-xl font-bold text-ink leading-tight max-w-[78%]">
+        {title}
+      </h2>
+      {showSeeAll &&
+        (seeAllHref ? (
+          <a
+            href={seeAllHref}
+            className="text-gold text-sm font-semibold whitespace-nowrap"
+          >
+            See all
+          </a>
+        ) : (
+          <button
+            onClick={onSeeAll}
+            className="text-gold text-sm font-semibold whitespace-nowrap"
+          >
+            See all
+          </button>
+        ))}
+    </div>
+  );
+}
