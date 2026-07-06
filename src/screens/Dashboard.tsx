@@ -1,60 +1,136 @@
-import React from "react";
-import { Card } from "@/components";
+import React, { useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Avatar, Card, SectionHeader } from "@/components";
 import { getCreatorById } from "@/data";
 import { lunaDashboard } from "@/data/dashboard";
-import { formatUSD, formatDelta } from "@/lib/format";
+import { formatUSD } from "@/lib/format";
+import { DASHBOARD_TABS, DashboardTabs, type DashboardTabKey } from "./dashboard/DashboardTabs";
+import { DateRangePill } from "./dashboard/DateRangePill";
+import { StatCard } from "./dashboard/StatCard";
+import { EarningsChart } from "./dashboard/EarningsChart";
+import { ActivityListItem } from "./dashboard/ActivityListItem";
+import { ComingSoonPanel } from "./dashboard/ComingSoonPanel";
+
+const TAB_KEYS = DASHBOARD_TABS.map((t) => t.key);
+
+function isDashboardTabKey(value: string | undefined): value is DashboardTabKey {
+  return !!value && (TAB_KEYS as string[]).includes(value);
+}
+
+const COMING_SOON_COPY: Record<Exclude<DashboardTabKey, "overview">, { title: string; description: string }> = {
+  analytics: {
+    title: "Analytics is brewing",
+    description: "Deeper trends on followers, reach, and repeat clients are coming soon.",
+  },
+  payouts: {
+    title: "Payouts, streamlined",
+    description: "Track transfers and statements here once payouts go live.",
+  },
+  tools: {
+    title: "Your creator toolkit",
+    description: "Scheduling, promos, and studio tools will land in this tab.",
+  },
+};
 
 /**
- * Stub screen — proves the dashboard data wiring (lunaDashboard + Luna's
- * creator record). Screen agents replace the body but should keep reading
- * from src/data/dashboard.ts the same way.
+ * Creator Dashboard — Overview / Analytics / Payouts / Tools, per
+ * docs/design-language.md §Screens.4. Handles both /dashboard and
+ * /dashboard/:tab (route param drives the active tab; unknown/missing
+ * params fall back to Overview).
  */
 export function Dashboard() {
+  const { tab } = useParams<{ tab: string }>();
+  const navigate = useNavigate();
   const creator = getCreatorById(lunaDashboard.creatorId);
 
-  const stats = [
-    { label: "Total Earnings", value: formatUSD(lunaDashboard.totalEarnings), delta: lunaDashboard.deltas.totalEarnings },
-    { label: "Followers", value: lunaDashboard.followers.toLocaleString(), delta: lunaDashboard.deltas.followers },
-    { label: "Design Sales", value: formatUSD(lunaDashboard.designSales), delta: lunaDashboard.deltas.designSales },
-    { label: "Teaching Revenue", value: formatUSD(lunaDashboard.teachingRevenue), delta: lunaDashboard.deltas.teachingRevenue },
-  ];
+  const routeTab = isDashboardTabKey(tab) ? tab : "overview";
+  const [activeTab, setActiveTab] = useState<DashboardTabKey>(routeTab);
+
+  const handleTabChange = (key: DashboardTabKey) => {
+    setActiveTab(key);
+    navigate(key === "overview" ? "/dashboard" : `/dashboard/${key}`);
+  };
+
+  const stats = useMemo(
+    () => [
+      {
+        label: "Total Earnings",
+        value: formatUSD(lunaDashboard.totalEarnings),
+        delta: lunaDashboard.deltas.totalEarnings,
+      },
+      {
+        label: "Followers",
+        value: lunaDashboard.followers.toLocaleString(),
+        delta: lunaDashboard.deltas.followers,
+      },
+      {
+        label: "Design Sales",
+        value: formatUSD(lunaDashboard.designSales),
+        delta: lunaDashboard.deltas.designSales,
+      },
+      {
+        label: "Teaching Revenue",
+        value: formatUSD(lunaDashboard.teachingRevenue),
+        delta: lunaDashboard.deltas.teachingRevenue,
+      },
+    ],
+    []
+  );
 
   return (
-    <div className="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-6">
-      <p className="text-center text-xs text-taupe mb-4">
-        Creator Dashboard — stub screen (foundation proof)
-      </p>
-
-      <p className="text-sm text-ink">Welcome back,</p>
-      <h1 className="font-serif text-2xl font-bold text-ink mb-1">
-        {creator?.name ?? "Creator"}
-      </h1>
-      <p className="text-xs text-taupe mb-4">{lunaDashboard.rangeLabel}</p>
-
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        {stats.map((s) => (
-          <Card key={s.label}>
-            <p className="text-xs text-taupe font-semibold">{s.label}</p>
-            <p className="font-serif text-lg font-bold text-ink mt-1">{s.value}</p>
-            <p className="text-xs text-gold font-semibold mt-1">
-              ▲ {formatDelta(s.delta)} vs prior month
-            </p>
-          </Card>
-        ))}
+    <div className="flex-1 overflow-y-auto no-scrollbar px-4 pt-5 pb-6">
+      {/* Header */}
+      <div className="flex items-start justify-between mb-5">
+        <div>
+          <p className="text-sm text-taupe">Welcome back,</p>
+          <h1 className="font-serif text-2xl font-bold text-ink leading-tight">
+            {creator?.name ?? "Creator"}
+          </h1>
+        </div>
+        <Avatar src={creator?.avatar} alt={creator?.name ?? "Creator"} size="md" />
       </div>
 
-      <p className="font-serif text-lg font-bold text-ink mb-2">Recent Activity</p>
-      <div className="flex flex-col gap-2">
-        {lunaDashboard.recentActivity.map((row) => (
-          <Card key={row.id} className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-semibold text-ink">{row.label}</p>
-              <p className="text-xs text-taupe">{row.source}</p>
-            </div>
-            <span className="text-sm font-bold text-ink">+{formatUSD(row.amount)}</span>
+      {/* Tabs */}
+      <DashboardTabs active={activeTab} onChange={handleTabChange} className="mb-4" />
+
+      {activeTab === "overview" ? (
+        <>
+          {/* Date range control */}
+          <div className="flex justify-end mb-4">
+            <DateRangePill label={lunaDashboard.rangeLabel} />
+          </div>
+
+          {/* 2x2 stat grid */}
+          <div className="grid grid-cols-2 gap-3 mb-6">
+            {stats.map((s) => (
+              <StatCard key={s.label} label={s.label} value={s.value} delta={s.delta} />
+            ))}
+          </div>
+
+          {/* Earnings Overview — centerpiece chart */}
+          <Card className="mb-6">
+            <p className="font-serif text-lg font-bold text-ink mb-3">Earnings Overview</p>
+            <EarningsChart data={lunaDashboard.earningsSeries} />
           </Card>
-        ))}
-      </div>
+
+          {/* Recent Activity */}
+          <SectionHeader title="Recent Activity" className="mb-1" />
+          <Card padded={false} className="px-4">
+            {lunaDashboard.recentActivity.map((row, i) => (
+              <ActivityListItem
+                key={row.id}
+                row={row}
+                showDivider={i < lunaDashboard.recentActivity.length - 1}
+              />
+            ))}
+          </Card>
+        </>
+      ) : (
+        <ComingSoonPanel
+          title={COMING_SOON_COPY[activeTab].title}
+          description={COMING_SOON_COPY[activeTab].description}
+        />
+      )}
     </div>
   );
 }

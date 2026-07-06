@@ -4,6 +4,12 @@ export interface SheetProps {
   open: boolean;
   onClose: () => void;
   title?: string;
+  /**
+   * "serif" (default) matches prior screen-title treatment (large Playfair
+   * Display). "caps" is the design-spec sheet-title treatment: small
+   * letterspaced sans uppercase, e.g. "BOOK YOUR APPOINTMENT".
+   */
+  titleStyle?: "serif" | "caps";
   children: React.ReactNode;
   footer?: React.ReactNode;
 }
@@ -13,7 +19,7 @@ export interface SheetProps {
  * Renders fixed over the whole viewport (matches the app's mobile-first
  * single-column shell) and locks background scroll while open.
  */
-export function Sheet({ open, onClose, title, children, footer }: SheetProps) {
+export function Sheet({ open, onClose, title, titleStyle = "serif", children, footer }: SheetProps) {
   useEffect(() => {
     if (!open) return;
     const original = document.body.style.overflow;
@@ -34,7 +40,13 @@ export function Sheet({ open, onClose, title, children, footer }: SheetProps) {
     >
       <div className="flex-shrink-0 flex items-center justify-between px-4 pt-4 pb-2">
         {title ? (
-          <h2 className="font-serif text-lg font-bold text-ink">{title}</h2>
+          titleStyle === "caps" ? (
+            <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-ink">
+              {title}
+            </h2>
+          ) : (
+            <h2 className="font-serif text-lg font-bold text-ink">{title}</h2>
+          )
         ) : (
           <span />
         )}

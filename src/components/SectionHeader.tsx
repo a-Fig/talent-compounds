@@ -19,14 +19,14 @@ export function SectionHeader({ title, onSeeAll, seeAllHref, className = "" }: S
         (seeAllHref ? (
           <a
             href={seeAllHref}
-            className="text-gold text-sm font-semibold whitespace-nowrap"
+            className="text-gold text-sm font-semibold whitespace-nowrap active:opacity-60 transition-opacity motion-reduce:transition-none"
           >
             See all
           </a>
         ) : (
           <button
             onClick={onSeeAll}
-            className="text-gold text-sm font-semibold whitespace-nowrap"
+            className="text-gold text-sm font-semibold whitespace-nowrap active:opacity-60 transition-opacity motion-reduce:transition-none"
           >
             See all
           </button>

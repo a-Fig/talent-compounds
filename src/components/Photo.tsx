@@ -40,7 +40,7 @@ export function Photo({
         >
           <span
             className="font-serif text-ink/25 tracking-wide"
-            style={{ fontSize: "clamp(18px, 22%, 44px)" }}
+            style={{ fontSize: "clamp(18px, 6vmin, 44px)" }}
           >
             TC
           </span>

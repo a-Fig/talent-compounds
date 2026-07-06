@@ -23,6 +23,7 @@ export function Chip({
   return (
     <Tag
       onClick={onClick}
+      aria-pressed={interactive ? selected : undefined}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
         selected
           ? "border-gold bg-gold/15 text-ink"

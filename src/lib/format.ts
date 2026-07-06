@@ -15,7 +15,7 @@ export function formatFollowers(count: number): string {
   return `${count}`;
 }
 
-export function formatDelta(delta: number): string {
+export function formatDelta(delta: number, suffix: string = "vs Apr"): string {
   const pct = Math.round(delta * 100);
-  return `${pct >= 0 ? "+" : ""}${pct}%`;
+  return `${pct >= 0 ? "+" : ""}${pct}% ${suffix}`;
 }

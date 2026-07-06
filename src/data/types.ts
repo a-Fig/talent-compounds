@@ -34,6 +34,7 @@ export interface Creator {
   name: string;
   role: string;
   city: string;
+  state: string;
   rating: number;
   reviewCount: number;
   followers: number;
