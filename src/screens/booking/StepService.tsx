@@ -48,7 +48,7 @@ export function StepService({
               >
                 <Photo
                   src={service.photo}
-                  alt={service.name}
+                  alt=""
                   aspectRatio="1/1"
                   rounded="rounded-xl"
                   className="w-16 h-16 flex-shrink-0"

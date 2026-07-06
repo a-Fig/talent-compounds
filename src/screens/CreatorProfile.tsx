@@ -133,7 +133,7 @@ export function CreatorProfile() {
                 className="flex items-center gap-3 py-3 border-t border-ink/10 text-left active:opacity-70 transition-opacity"
               >
                 <div className="w-14 h-14 flex-shrink-0">
-                  <Photo src={s.photo} alt={s.name} aspectRatio="1/1" />
+                  <Photo src={s.photo} alt="" aspectRatio="1/1" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-ink truncate">{s.name}</p>
@@ -159,7 +159,7 @@ export function CreatorProfile() {
           <div className="flex gap-3 pb-5">
             {creator.products.slice(0, 2).map((p) => (
               <Card key={p.id} padded={false} className="flex-1 overflow-hidden min-w-0">
-                <Photo src={p.photo} alt={p.name} aspectRatio="16/11" rounded="rounded-none" />
+                <Photo src={p.photo} alt="" aspectRatio="16/11" rounded="rounded-none" />
                 <div className="p-3">
                   <p className="text-[13px] font-semibold text-ink leading-snug line-clamp-2">
                     {p.name}

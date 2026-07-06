@@ -60,6 +60,18 @@ export function Sheet({ open, onClose, title, titleStyle = "serif", children, fo
     };
   }, [open]);
 
+  // Conversely, make the sheet itself inert while closed: React 18's DOM
+  // renderer doesn't understand `inert` as a real boolean HTML attribute (that
+  // lands in React 19), so setting it via JSX prop silently no-ops. Toggle it
+  // imperatively instead, the same way the sibling inert-ing above does, so
+  // the ~48 buttons inside a closed sheet drop out of tab order instead of
+  // just being visually hidden via translate-y/pointer-events.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    el.toggleAttribute("inert", !open);
+  }, [open]);
+
   // Basic focus trap: on open, move focus into the sheet; on Tab/Shift+Tab
   // at the edges, wrap around instead of escaping to (inert, but
   // belt-and-suspenders) content outside. Escape closes, matching standard

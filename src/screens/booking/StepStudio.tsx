@@ -28,7 +28,7 @@ export function StepStudio({ studios, selectedStudio, onSelectStudio }: StepStud
             >
               <Photo
                 src={studio.photo}
-                alt={studio.name}
+                alt=""
                 aspectRatio="1/1"
                 rounded="rounded-xl"
                 className="w-16 h-16 flex-shrink-0"

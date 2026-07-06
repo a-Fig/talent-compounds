@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Avatar, Card, SectionHeader } from "@/components";
 import { getCreatorById } from "@/data";
@@ -44,10 +44,9 @@ export function Dashboard() {
   const creator = getCreatorById(lunaDashboard.creatorId);
 
   const routeTab = isDashboardTabKey(tab) ? tab : "overview";
-  const [activeTab, setActiveTab] = useState<DashboardTabKey>(routeTab);
+  const activeTab = routeTab;
 
   const handleTabChange = (key: DashboardTabKey) => {
-    setActiveTab(key);
     navigate(key === "overview" ? "/dashboard" : `/dashboard/${key}`);
   };
 

@@ -58,9 +58,8 @@ export function StepPayment({ service, dateTimeLabel, platformFeeRate }: StepPay
       <div>
         <p className="font-serif text-lg font-bold text-ink mb-3">Payment Method</p>
         <Card
-          as="button"
+          as="div"
           className="w-full flex items-center gap-3 text-left"
-          aria-disabled="true"
         >
           <span className="w-9 h-6 rounded-md bg-ink flex-shrink-0 flex items-center justify-center">
             <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
