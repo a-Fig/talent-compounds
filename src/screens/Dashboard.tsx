@@ -79,6 +79,17 @@ export function Dashboard() {
   return (
     <div className="flex-1 overflow-y-auto no-scrollbar px-4 pt-5 pb-6">
       {/* Header */}
+      <button
+        type="button"
+        onClick={() => navigate("/")}
+        className="flex items-center gap-1 text-sm text-taupe mb-3 active:opacity-60 transition-opacity motion-reduce:transition-none"
+        aria-label="Back to Discover"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        Back to Discover
+      </button>
       <div className="flex items-start justify-between mb-5">
         <div>
           <p className="text-sm text-taupe">Welcome back,</p>
