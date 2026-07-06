@@ -1,9 +1,10 @@
 import React, { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Avatar, Card, SectionHeader } from "@/components";
+import { Avatar, Card, LangToggle, SectionHeader } from "@/components";
 import { getCreatorById } from "@/data";
 import { lunaDashboard } from "@/data/dashboard";
 import { formatUSD } from "@/lib/format";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { DASHBOARD_TABS, DashboardTabs, type DashboardTabKey } from "./dashboard/DashboardTabs";
 import { DateRangePill } from "./dashboard/DateRangePill";
 import { StatCard } from "./dashboard/StatCard";
@@ -17,21 +18,6 @@ function isDashboardTabKey(value: string | undefined): value is DashboardTabKey 
   return !!value && (TAB_KEYS as string[]).includes(value);
 }
 
-const COMING_SOON_COPY: Record<Exclude<DashboardTabKey, "overview">, { title: string; description: string }> = {
-  analytics: {
-    title: "Analytics is brewing",
-    description: "Deeper trends on followers, reach, and repeat clients are coming soon.",
-  },
-  payouts: {
-    title: "Payouts, streamlined",
-    description: "Track transfers and statements here once payouts go live.",
-  },
-  tools: {
-    title: "Your creator toolkit",
-    description: "Scheduling, promos, and studio tools will land in this tab.",
-  },
-};
-
 /**
  * Creator Dashboard — Overview / Analytics / Payouts / Tools, per
  * docs/design-language.md §Screens.4. Handles both /dashboard and
@@ -41,6 +27,7 @@ const COMING_SOON_COPY: Record<Exclude<DashboardTabKey, "overview">, { title: st
 export function Dashboard() {
   const { tab } = useParams<{ tab: string }>();
   const navigate = useNavigate();
+  const { t, lang } = useLanguage();
   const creator = getCreatorById(lunaDashboard.creatorId);
 
   const routeTab = isDashboardTabKey(tab) ? tab : "overview";
@@ -53,27 +40,27 @@ export function Dashboard() {
   const stats = useMemo(
     () => [
       {
-        label: "Total Earnings",
+        label: t.dashboard.stats.totalEarnings,
         value: formatUSD(lunaDashboard.totalEarnings),
         delta: lunaDashboard.deltas.totalEarnings,
       },
       {
-        label: "Followers",
+        label: t.dashboard.stats.followers,
         value: lunaDashboard.followers.toLocaleString(),
         delta: lunaDashboard.deltas.followers,
       },
       {
-        label: "Design Sales",
+        label: t.dashboard.stats.designSales,
         value: formatUSD(lunaDashboard.designSales),
         delta: lunaDashboard.deltas.designSales,
       },
       {
-        label: "Teaching Revenue",
+        label: t.dashboard.stats.teachingRevenue,
         value: formatUSD(lunaDashboard.teachingRevenue),
         delta: lunaDashboard.deltas.teachingRevenue,
       },
     ],
-    []
+    [t]
   );
 
   return (
@@ -83,21 +70,24 @@ export function Dashboard() {
         type="button"
         onClick={() => navigate("/")}
         className="flex items-center gap-1 text-sm text-taupe mb-3 active:opacity-60 transition-opacity motion-reduce:transition-none"
-        aria-label="Back to Discover"
+        aria-label={t.dashboard.backToDiscover}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M15 18l-6-6 6-6" />
         </svg>
-        Back to Discover
+        {t.dashboard.backToDiscover}
       </button>
       <div className="flex items-start justify-between mb-5">
         <div>
-          <p className="text-sm text-taupe">Welcome back,</p>
+          <p className="text-sm text-taupe">{t.dashboard.welcomeBack}</p>
           <h1 className="font-serif text-2xl font-bold text-ink leading-tight">
             {creator?.name ?? "Creator"}
           </h1>
         </div>
-        <Avatar src={creator?.avatar} alt="" size="md" />
+        <div className="flex items-center gap-2.5">
+          <LangToggle />
+          <Avatar src={creator?.avatar} alt="" size="md" />
+        </div>
       </div>
 
       {/* Tabs */}
@@ -107,24 +97,30 @@ export function Dashboard() {
         <>
           {/* Date range control */}
           <div className="flex justify-end mb-4">
-            <DateRangePill label={lunaDashboard.rangeLabel} />
+            <DateRangePill label={lunaDashboard.rangeLabel[lang]} />
           </div>
 
           {/* 2x2 stat grid */}
           <div className="grid grid-cols-2 gap-3 mb-6">
             {stats.map((s) => (
-              <StatCard key={s.label} label={s.label} value={s.value} delta={s.delta} />
+              <StatCard
+                key={s.label}
+                label={s.label}
+                value={s.value}
+                delta={s.delta}
+                deltaSuffix={t.dashboard.vsPrevSuffix}
+              />
             ))}
           </div>
 
           {/* Earnings Overview — centerpiece chart */}
           <Card className="mb-6">
-            <p className="font-serif text-lg font-bold text-ink mb-3">Earnings Overview</p>
+            <p className="font-serif text-lg font-bold text-ink mb-3">{t.dashboard.earningsOverview}</p>
             <EarningsChart data={lunaDashboard.earningsSeries} />
           </Card>
 
           {/* Recent Activity */}
-          <SectionHeader title="Recent Activity" className="mb-1" />
+          <SectionHeader title={t.dashboard.recentActivity} className="mb-1" />
           <Card padded={false} className="px-4">
             {lunaDashboard.recentActivity.map((row, i) => (
               <ActivityListItem
@@ -137,8 +133,8 @@ export function Dashboard() {
         </>
       ) : (
         <ComingSoonPanel
-          title={COMING_SOON_COPY[activeTab].title}
-          description={COMING_SOON_COPY[activeTab].description}
+          title={t.dashboard.comingSoon[activeTab].title}
+          description={t.dashboard.comingSoon[activeTab].description}
         />
       )}
     </div>

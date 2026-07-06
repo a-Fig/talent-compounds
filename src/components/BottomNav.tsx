@@ -1,12 +1,12 @@
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useT } from "@/i18n/LanguageProvider";
 
 export type ClientTab = "discover" | "bookings" | "messages" | "saved" | "profile";
 export type CreatorTab = "home" | "bookings" | "clients" | "sales" | "menu";
 
 export interface NavItem {
   key: string;
-  label: string;
   href: string;
   icon: (active: boolean) => React.ReactNode;
 }
@@ -24,7 +24,6 @@ function iconStroke(active: boolean) {
 const clientItems: NavItem[] = [
   {
     key: "discover",
-    label: "Discover",
     href: "/",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -35,7 +34,6 @@ const clientItems: NavItem[] = [
   },
   {
     key: "bookings",
-    label: "Bookings",
     href: "/bookings",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -46,7 +44,6 @@ const clientItems: NavItem[] = [
   },
   {
     key: "messages",
-    label: "Messages",
     href: "/messages",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -61,7 +58,6 @@ const clientItems: NavItem[] = [
   },
   {
     key: "saved",
-    label: "Saved",
     href: "/saved",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -76,7 +72,6 @@ const clientItems: NavItem[] = [
   },
   {
     key: "profile",
-    label: "Profile",
     href: "/dashboard",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -95,7 +90,6 @@ const clientItems: NavItem[] = [
 const creatorItems: NavItem[] = [
   {
     key: "home",
-    label: "Home",
     href: "/dashboard",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -118,7 +112,6 @@ const creatorItems: NavItem[] = [
   },
   {
     key: "bookings",
-    label: "Bookings",
     href: "/dashboard/bookings",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -129,7 +122,6 @@ const creatorItems: NavItem[] = [
   },
   {
     key: "clients",
-    label: "Clients",
     href: "/dashboard/clients",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -146,7 +138,6 @@ const creatorItems: NavItem[] = [
   },
   {
     key: "sales",
-    label: "Sales",
     href: "/dashboard/sales",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -163,7 +154,6 @@ const creatorItems: NavItem[] = [
   },
   {
     key: "menu",
-    label: "Menu",
     href: "/dashboard/menu",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -182,7 +172,10 @@ const creatorItems: NavItem[] = [
 export function BottomNav({ variant, activeKey, className = "" }: BottomNavProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const t = useT();
   const items = variant === "client" ? clientItems : creatorItems;
+  const labels: Record<string, string> =
+    variant === "client" ? t.nav.client : t.nav.creator;
 
   const derivedKey =
     activeKey ??
@@ -214,7 +207,7 @@ export function BottomNav({ variant, activeKey, className = "" }: BottomNavProps
                 active ? "text-gold" : "text-taupe"
               }`}
             >
-              {item.label}
+              {labels[item.key]}
             </span>
           </button>
         );

@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import type { EarningsPoint } from "@/data/types";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export interface EarningsChartProps {
   data: EarningsPoint[];
@@ -22,6 +23,7 @@ const Y_TICKS = [0, 3000, 6000, 9000];
  * No chart library; this is the screen's craft moment per design-language.md.
  */
 export function EarningsChart({ data, className = "" }: EarningsChartProps) {
+  const { lang, t } = useLanguage();
   const { linePath, areaPath, points, maxY } = useMemo(() => {
     const maxVal = Math.max(...data.map((d) => d.value), Y_TICKS[Y_TICKS.length - 1]);
     // Round up to the nearest 1000 above the highest tick/value for headroom.
@@ -86,7 +88,7 @@ export function EarningsChart({ data, className = "" }: EarningsChartProps) {
         width="100%"
         height="auto"
         role="img"
-        aria-label="Earnings over the selected date range"
+        aria-label={t.dashboard.earningsChartLabel}
       >
         <defs>
           <linearGradient id="earningsFill" x1="0" y1="0" x2="0" y2="1">
@@ -160,7 +162,7 @@ export function EarningsChart({ data, className = "" }: EarningsChartProps) {
               fontSize="9"
               fill="#A89A8B"
             >
-              {p.date}
+              {p.date[lang]}
             </text>
           );
         })}

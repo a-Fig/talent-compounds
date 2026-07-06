@@ -2,6 +2,7 @@ import React from "react";
 import { Photo } from "@/components";
 import { formatUSD } from "@/lib/format";
 import type { ActivityRow } from "@/data/types";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export interface ActivityListItemProps {
   row: ActivityRow;
@@ -10,6 +11,7 @@ export interface ActivityListItemProps {
 
 /** One Recent Activity row: thumbnail, title, source/date, +$amount in gold-tinted positive style. */
 export function ActivityListItem({ row, showDivider }: ActivityListItemProps) {
+  const { lang } = useLanguage();
   return (
     <div
       className={`flex items-center gap-3 py-3 ${
@@ -20,8 +22,8 @@ export function ActivityListItem({ row, showDivider }: ActivityListItemProps) {
         <Photo src={row.photo} alt="" aspectRatio="1/1" rounded="rounded-xl" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-ink truncate">{row.label}</p>
-        <p className="text-xs text-taupe">{row.source}</p>
+        <p className="text-sm font-semibold text-ink truncate">{row.label[lang]}</p>
+        <p className="text-xs text-taupe">{row.source[lang]}</p>
       </div>
       <span className="text-sm font-bold text-gold tabular-nums flex-shrink-0">
         +{formatUSD(row.amount)}

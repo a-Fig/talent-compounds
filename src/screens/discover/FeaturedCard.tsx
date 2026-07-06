@@ -1,6 +1,7 @@
 import React from "react";
 import { Photo, Stars } from "@/components";
 import type { Creator } from "@/data";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export interface FeaturedCardProps {
   creator: Creator;
@@ -14,6 +15,7 @@ export interface FeaturedCardProps {
  * heart toggle overlay (outline -> gold fill), name/city/rating below.
  */
 export function FeaturedCard({ creator, saved, onToggleSave, onOpen }: FeaturedCardProps) {
+  const { t } = useLanguage();
   return (
     <div
       className="flex-shrink-0 snap-start text-left"
@@ -29,7 +31,7 @@ export function FeaturedCard({ creator, saved, onToggleSave, onOpen }: FeaturedC
         }}
         role="link"
         tabIndex={0}
-        aria-label={`View ${creator.name}'s profile`}
+        aria-label={t.discover.viewProfile(creator.name)}
         className="block w-full text-left cursor-pointer active:scale-[0.98] transition-transform motion-reduce:transition-none"
       >
         <div className="relative w-full">
@@ -45,7 +47,7 @@ export function FeaturedCard({ creator, saved, onToggleSave, onOpen }: FeaturedC
               e.stopPropagation();
               onToggleSave();
             }}
-            aria-label={saved ? "Remove from saved" : "Save creator"}
+            aria-label={saved ? t.discover.unsaveCreator : t.discover.saveCreator}
             aria-pressed={saved}
             className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center active:scale-90 transition-transform motion-reduce:transition-none"
           >

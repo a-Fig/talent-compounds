@@ -2,6 +2,7 @@ import React from "react";
 import { Card, Photo } from "@/components";
 import type { Service } from "@/data";
 import { formatUSD } from "@/lib/format";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { WhenPicker } from "./WhenPicker";
 import type { TimeChoice, WhenMode } from "./types";
 
@@ -28,10 +29,11 @@ export function StepService({
   time,
   onTimeChange,
 }: StepServiceProps) {
+  const { t, lang } = useLanguage();
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="font-serif text-lg font-bold text-ink mb-3">Choose a service</p>
+        <p className="font-serif text-lg font-bold text-ink mb-3">{t.booking.chooseService}</p>
         <div className="flex flex-col gap-2.5">
           {services.map((service) => {
             const selected = selectedService?.id === service.id;
@@ -54,8 +56,10 @@ export function StepService({
                   className="w-16 h-16 flex-shrink-0"
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-ink truncate">{service.name}</p>
-                  <p className="text-xs text-taupe mt-0.5">{service.durationMin} min</p>
+                  <p className="text-sm font-semibold text-ink truncate">{service.name[lang]}</p>
+                  <p className="text-xs text-taupe mt-0.5">
+                    {service.durationMin} {t.common.min}
+                  </p>
                   <p className="text-sm font-bold text-ink mt-1 tabular-nums">
                     {formatUSD(service.price)}
                   </p>

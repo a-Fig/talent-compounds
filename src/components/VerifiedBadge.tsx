@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "@/i18n/LanguageProvider";
 
 export interface VerifiedBadgeProps {
   size?: number;
@@ -6,6 +7,7 @@ export interface VerifiedBadgeProps {
 }
 
 export function VerifiedBadge({ size = 18, className = "" }: VerifiedBadgeProps) {
+  const t = useT();
   return (
     <svg
       width={size}
@@ -13,7 +15,7 @@ export function VerifiedBadge({ size = 18, className = "" }: VerifiedBadgeProps)
       viewBox="0 0 20 20"
       fill="none"
       className={className}
-      aria-label="Verified"
+      aria-label={t.common.verified}
       role="img"
     >
       <path

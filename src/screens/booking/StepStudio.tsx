@@ -1,6 +1,7 @@
 import React from "react";
 import { Card, Photo } from "@/components";
 import type { Studio } from "@/data";
+import { useT } from "@/i18n/LanguageProvider";
 
 export interface StepStudioProps {
   studios: Studio[];
@@ -9,9 +10,10 @@ export interface StepStudioProps {
 }
 
 export function StepStudio({ studios, selectedStudio, onSelectStudio }: StepStudioProps) {
+  const t = useT();
   return (
     <div>
-      <p className="font-serif text-lg font-bold text-ink mb-3">Choose a studio</p>
+      <p className="font-serif text-lg font-bold text-ink mb-3">{t.booking.chooseStudio}</p>
       <div className="flex flex-col gap-2.5">
         {studios.map((studio) => {
           const selected = selectedStudio?.id === studio.id;

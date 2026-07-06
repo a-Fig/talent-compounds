@@ -4,15 +4,23 @@ export const creators: Creator[] = [
   {
     id: "luna-nguyen",
     name: "Luna Nguyen",
-    role: "Nail Artist & Educator",
+    role: { en: "Nail Artist & Educator", vi: "Nghệ sĩ Nail & Giảng viên" },
     city: "Los Angeles",
     state: "CA",
     rating: 4.9,
     reviewCount: 128,
     followers: 2300,
     verified: true,
-    bio: "Luxury nail artistry with editorial precision. Award-winning sculptural 3D work and hand-painted detail — ten years crafting couture sets for editorial, red carpet, and clients who want something no one else has.",
-    tags: ["3D Art", "Hand Painted", "Luxury Gel", "French"],
+    bio: {
+      en: "Luxury nail artistry with editorial precision. Award-winning sculptural 3D work and hand-painted detail — ten years crafting couture sets for editorial, red carpet, and clients who want something no one else has.",
+      vi: "Nghệ thuật nail cao cấp với độ chính xác chuẩn tạp chí thời trang. Từng đoạt giải với các tác phẩm 3D điêu khắc và vẽ tay tỉ mỉ — mười năm chế tác những bộ móng haute couture cho editorial, thảm đỏ, và những khách hàng muốn sở hữu điều không ai khác có được.",
+    },
+    tags: [
+      { en: "3D Art", vi: "Nghệ thuật 3D" },
+      { en: "Hand Painted", vi: "Vẽ tay" },
+      { en: "Luxury Gel", vi: "Gel cao cấp" },
+      { en: "French", vi: "French" },
+    ],
     avatar: "/photos/portrait-01.jpg",
     coverPhotos: ["/photos/nails-01.jpg", "/photos/nails-02.jpg", "/photos/nails-03.jpg"],
     portfolio: [
@@ -27,7 +35,7 @@ export const creators: Creator[] = [
       {
         id: "luna-svc-3d",
         creatorId: "luna-nguyen",
-        name: "3D Artistry Set",
+        name: { en: "3D Artistry Set", vi: "Bộ móng nghệ thuật 3D" },
         durationMin: 60,
         price: 180,
         photo: "/photos/nails-01.jpg",
@@ -35,7 +43,7 @@ export const creators: Creator[] = [
       {
         id: "luna-svc-gel",
         creatorId: "luna-nguyen",
-        name: "Signature Gel Set",
+        name: { en: "Signature Gel Set", vi: "Bộ gel đặc trưng" },
         durationMin: 45,
         price: 120,
         photo: "/photos/nails-02.jpg",
@@ -43,7 +51,7 @@ export const creators: Creator[] = [
       {
         id: "luna-svc-french",
         creatorId: "luna-nguyen",
-        name: "French Precision",
+        name: { en: "French Precision", vi: "French tinh xảo" },
         durationMin: 40,
         price: 95,
         photo: "/photos/nails-03.jpg",
@@ -53,7 +61,10 @@ export const creators: Creator[] = [
       {
         id: "luna-prod-pressons",
         creatorId: "luna-nguyen",
-        name: "Signature Press-Ons: Gold Veil Collection",
+        name: {
+          en: "Signature Press-Ons: Gold Veil Collection",
+          vi: "Móng úp sẵn đặc trưng: Bộ sưu tập Gold Veil",
+        },
         price: 65,
         photo: "/photos/nails-07.jpg",
         kind: "press-ons",
@@ -61,7 +72,10 @@ export const creators: Creator[] = [
       {
         id: "luna-prod-course",
         creatorId: "luna-nguyen",
-        name: "Nail Design Course: 3D Sculpting Masterclass",
+        name: {
+          en: "Nail Design Course: 3D Sculpting Masterclass",
+          vi: "Khóa học thiết kế nail: Lớp nâng cao điêu khắc 3D",
+        },
         price: 129,
         photo: "/photos/nails-08.jpg",
         kind: "course",
@@ -75,15 +89,24 @@ export const creators: Creator[] = [
   {
     id: "jade-monroe",
     name: "Jade Monroe",
-    role: "Nail Artist",
+    role: { en: "Nail Artist", vi: "Nghệ sĩ Nail" },
     city: "Miami",
     state: "FL",
     rating: 4.8,
     reviewCount: 96,
     followers: 1450,
     verified: true,
-    bio: "Miami-bred nail artist known for chrome finishes and bold color work. Bringing beach-glam energy to every set, from subtle everyday to full statement pieces.",
-    tags: ["Chrome", "Color Theory", "Acrylic", "Nail Art", "Bridal"],
+    bio: {
+      en: "Miami-bred nail artist known for chrome finishes and bold color work. Bringing beach-glam energy to every set, from subtle everyday to full statement pieces.",
+      vi: "Nghệ sĩ nail sinh ra và lớn lên tại Miami, nổi tiếng với các lớp hoàn thiện chrome và phối màu táo bạo. Mang tinh thần rực rỡ của biển vào từng bộ móng, từ nhẹ nhàng thường ngày đến những thiết kế gây ấn tượng mạnh.",
+    },
+    tags: [
+      { en: "Chrome", vi: "Chrome" },
+      { en: "Color Theory", vi: "Lý thuyết màu sắc" },
+      { en: "Acrylic", vi: "Acrylic" },
+      { en: "Nail Art", vi: "Nghệ thuật nail" },
+      { en: "Bridal", vi: "Cô dâu" },
+    ],
     avatar: "/photos/portrait-02.jpg",
     coverPhotos: ["/photos/nails-09.jpg", "/photos/nails-10.jpg", "/photos/nails-11.jpg"],
     portfolio: [
@@ -98,7 +121,7 @@ export const creators: Creator[] = [
       {
         id: "jade-svc-chrome",
         creatorId: "jade-monroe",
-        name: "Chrome Statement Set",
+        name: { en: "Chrome Statement Set", vi: "Bộ móng chrome nổi bật" },
         durationMin: 60,
         price: 150,
         photo: "/photos/nails-09.jpg",
@@ -106,7 +129,7 @@ export const creators: Creator[] = [
       {
         id: "jade-svc-acrylic",
         creatorId: "jade-monroe",
-        name: "Acrylic Full Set",
+        name: { en: "Acrylic Full Set", vi: "Bộ móng acrylic đầy đủ" },
         durationMin: 50,
         price: 110,
         photo: "/photos/nails-10.jpg",
@@ -114,7 +137,7 @@ export const creators: Creator[] = [
       {
         id: "jade-svc-mani",
         creatorId: "jade-monroe",
-        name: "Signature Manicure",
+        name: { en: "Signature Manicure", vi: "Chăm sóc móng tay đặc trưng" },
         durationMin: 35,
         price: 75,
         photo: "/photos/nails-11.jpg",
@@ -124,7 +147,10 @@ export const creators: Creator[] = [
       {
         id: "jade-prod-pressons",
         creatorId: "jade-monroe",
-        name: "Miami Heat Press-On Collection",
+        name: {
+          en: "Miami Heat Press-On Collection",
+          vi: "Bộ sưu tập móng úp sẵn Miami Heat",
+        },
         price: 58,
         photo: "/photos/nails-12.jpg",
         kind: "press-ons",
@@ -138,15 +164,23 @@ export const creators: Creator[] = [
   {
     id: "ava-blanche",
     name: "Ava Blanche",
-    role: "Nail Artist & Stylist",
+    role: { en: "Nail Artist & Stylist", vi: "Nghệ sĩ Nail & Stylist" },
     city: "New York",
     state: "NY",
     rating: 4.95,
     reviewCount: 210,
     followers: 3100,
     verified: true,
-    bio: "NYC editorial nail artist working with fashion houses and celebrity clients. Minimalist lines, glass finishes, and precision French are the signature.",
-    tags: ["Editorial", "Glass Nails", "Minimalist", "French"],
+    bio: {
+      en: "NYC editorial nail artist working with fashion houses and celebrity clients. Minimalist lines, glass finishes, and precision French are the signature.",
+      vi: "Nghệ sĩ nail editorial tại New York, cộng tác cùng các nhà mốt và khách hàng nổi tiếng. Đường nét tối giản, hiệu ứng glass, và French tinh xảo chính là dấu ấn riêng.",
+    },
+    tags: [
+      { en: "Editorial", vi: "Editorial" },
+      { en: "Glass Nails", vi: "Móng Glass" },
+      { en: "Minimalist", vi: "Tối giản" },
+      { en: "French", vi: "French" },
+    ],
     avatar: "/photos/portrait-03.jpg",
     coverPhotos: ["/photos/nails-15.jpg", "/photos/nails-16.jpg", "/photos/nails-17.jpg"],
     portfolio: [
@@ -161,7 +195,7 @@ export const creators: Creator[] = [
       {
         id: "ava-svc-glass",
         creatorId: "ava-blanche",
-        name: "Glass Nail Set",
+        name: { en: "Glass Nail Set", vi: "Bộ móng Glass" },
         durationMin: 55,
         price: 165,
         photo: "/photos/nails-15.jpg",
@@ -169,7 +203,7 @@ export const creators: Creator[] = [
       {
         id: "ava-svc-editorial",
         creatorId: "ava-blanche",
-        name: "Editorial Session",
+        name: { en: "Editorial Session", vi: "Buổi chụp Editorial" },
         durationMin: 90,
         price: 260,
         photo: "/photos/nails-16.jpg",
@@ -179,7 +213,10 @@ export const creators: Creator[] = [
       {
         id: "ava-prod-course",
         creatorId: "ava-blanche",
-        name: "Glass Nail Technique Course",
+        name: {
+          en: "Glass Nail Technique Course",
+          vi: "Khóa học kỹ thuật móng Glass",
+        },
         price: 149,
         photo: "/photos/nails-17.jpg",
         kind: "course",
@@ -193,15 +230,23 @@ export const creators: Creator[] = [
   {
     id: "mina-park",
     name: "Mina Park",
-    role: "Nail Artist & Educator",
+    role: { en: "Nail Artist & Educator", vi: "Nghệ sĩ Nail & Giảng viên" },
     city: "Chicago",
     state: "IL",
     rating: 4.85,
     reviewCount: 74,
     followers: 980,
     verified: false,
-    bio: "K-beauty inspired nail art with an obsessive attention to detail. Loves teaching technique as much as creating it — every set doubles as a lesson.",
-    tags: ["K-Nail Art", "Hand Painted", "Ombré", "Gel-X"],
+    bio: {
+      en: "K-beauty inspired nail art with an obsessive attention to detail. Loves teaching technique as much as creating it — every set doubles as a lesson.",
+      vi: "Nghệ thuật nail lấy cảm hứng từ K-beauty với sự chăm chút tỉ mỉ đến từng chi tiết. Yêu việc giảng dạy kỹ thuật không kém gì việc sáng tạo — mỗi bộ móng đều là một bài học.",
+    },
+    tags: [
+      { en: "K-Nail Art", vi: "Nail phong cách Hàn" },
+      { en: "Hand Painted", vi: "Vẽ tay" },
+      { en: "Ombré", vi: "Ombré" },
+      { en: "Gel-X", vi: "Gel-X" },
+    ],
     avatar: "/photos/portrait-04.jpg",
     coverPhotos: ["/photos/nails-19.jpg", "/photos/nails-20.jpg", "/photos/nails-21.jpg"],
     portfolio: [
@@ -216,7 +261,7 @@ export const creators: Creator[] = [
       {
         id: "mina-svc-gelx",
         creatorId: "mina-park",
-        name: "Gel-X Extension Set",
+        name: { en: "Gel-X Extension Set", vi: "Bộ nối dài Gel-X" },
         durationMin: 75,
         price: 135,
         photo: "/photos/nails-19.jpg",
@@ -224,7 +269,7 @@ export const creators: Creator[] = [
       {
         id: "mina-svc-ombre",
         creatorId: "mina-park",
-        name: "Ombré Art Set",
+        name: { en: "Ombré Art Set", vi: "Bộ móng nghệ thuật Ombré" },
         durationMin: 60,
         price: 115,
         photo: "/photos/nails-20.jpg",
@@ -234,7 +279,10 @@ export const creators: Creator[] = [
       {
         id: "mina-prod-course",
         creatorId: "mina-park",
-        name: "K-Nail Art Fundamentals Course",
+        name: {
+          en: "K-Nail Art Fundamentals Course",
+          vi: "Khóa học nền tảng nail phong cách Hàn",
+        },
         price: 99,
         photo: "/photos/nails-21.jpg",
         kind: "course",
@@ -248,15 +296,24 @@ export const creators: Creator[] = [
   {
     id: "sasha-reid",
     name: "Sasha Reid",
-    role: "Nail Artist",
+    role: { en: "Nail Artist", vi: "Nghệ sĩ Nail" },
     city: "Atlanta",
     state: "GA",
     rating: 4.78,
     reviewCount: 61,
     followers: 820,
     verified: false,
-    bio: "Atlanta's go-to for bold acrylics and statement length. High-shine finishes, sharp edges, and nails that make an entrance.",
-    tags: ["Acrylic", "Long Length", "Rhinestones", "Bold Color", "Bridal"],
+    bio: {
+      en: "Atlanta's go-to for bold acrylics and statement length. High-shine finishes, sharp edges, and nails that make an entrance.",
+      vi: "Lựa chọn hàng đầu tại Atlanta cho móng acrylic táo bạo và độ dài ấn tượng. Bề mặt bóng cao, cạnh sắc nét, và những bộ móng khiến ai cũng phải ngoái nhìn.",
+    },
+    tags: [
+      { en: "Acrylic", vi: "Acrylic" },
+      { en: "Long Length", vi: "Độ dài ấn tượng" },
+      { en: "Rhinestones", vi: "Đá đính" },
+      { en: "Bold Color", vi: "Màu sắc táo bạo" },
+      { en: "Bridal", vi: "Cô dâu" },
+    ],
     avatar: "/photos/portrait-05.jpg",
     coverPhotos: ["/photos/nails-22.jpg", "/photos/nails-23.jpg", "/photos/nails-24.jpg"],
     portfolio: [
@@ -271,7 +328,7 @@ export const creators: Creator[] = [
       {
         id: "sasha-svc-statement",
         creatorId: "sasha-reid",
-        name: "Statement Length Set",
+        name: { en: "Statement Length Set", vi: "Bộ móng dài nổi bật" },
         durationMin: 65,
         price: 140,
         photo: "/photos/nails-22.jpg",
@@ -279,7 +336,7 @@ export const creators: Creator[] = [
       {
         id: "sasha-svc-rhinestone",
         creatorId: "sasha-reid",
-        name: "Rhinestone Full Set",
+        name: { en: "Rhinestone Full Set", vi: "Bộ móng đính đá đầy đủ" },
         durationMin: 70,
         price: 155,
         photo: "/photos/nails-23.jpg",
@@ -289,7 +346,10 @@ export const creators: Creator[] = [
       {
         id: "sasha-prod-pressons",
         creatorId: "sasha-reid",
-        name: "Bold & Beautiful Press-On Collection",
+        name: {
+          en: "Bold & Beautiful Press-On Collection",
+          vi: "Bộ sưu tập móng úp sẵn Bold & Beautiful",
+        },
         price: 52,
         photo: "/photos/nails-24.jpg",
         kind: "press-ons",

@@ -67,6 +67,35 @@ The app should feel photographic — Airbnb sells homes with photos, we sell art
 - **Fallback:** if a slot has no photo, use the champagne-gradient + TC monogram placeholder — but in v0 every visible slot should have a real photo.
 - **Later:** replaced by creators' actual portfolio uploads; the mock-data schema should carry image URLs per creator/service/product from day one.
 
+## Two-app split (added 2026-07-06)
+
+The client side and the creator side read as two distinct products sharing one brand ("Airbnb / Airbnb Host" pattern):
+
+**Client app (light)** — tan/cream tokens above, unchanged. Routes: `/`, `/creator/:id`, `/account`, ComingSoon tabs.
+
+**Creator Studio (dark)** — routes under `/dashboard`. Dark-luxe identity per the original Naillect board:
+
+| Token | Light (client) | Studio (dark) |
+|---|---|---|
+| ground | #F0E9DC | #101012 |
+| surface (cards/sheets) | #FAF6EE | #1A1A1D |
+| text | #0B0B0C | #F2EFE9 |
+| secondary | #A89A8B | #8E8478 |
+| gold | #D4B98A | #D4B98A (unchanged — the shared thread) |
+
+- Implemented as CSS variables behind the Tailwind color tokens; a `.theme-studio` wrapper on creator routes swaps them. Components must not hardcode hexes.
+- Studio header carries a small gold "STUDIO" wordmark badge so every screen self-identifies.
+- **Crossing over is always explicit:** client Account screen (`/account`, reached from the Profile tab) has a dark CTA card "Switch to Creator Studio"; the Studio's Menu tab has the mirrored "Switch to client view". No other route crosses sides.
+- Booking sheet is client-side only and stays light.
+
+## Language toggle (EN / VI, added 2026-07-06)
+
+- Hand-rolled i18n (React context + typed dictionaries, no deps), persisted in localStorage (`tc-lang`), default EN.
+- Pill toggle "EN | VI" in the Discover header and in the Studio header/menu.
+- Coverage: ALL static UI strings, plus content fields (tags, service/product names, bios, activity titles) via per-locale fields in mock data. Names, cities, and currency (USD) stay untranslated.
+- Vietnamese register follows the Naillect board: warm, aspirational, proper diacritics (e.g. "Sở hữu · Tự do · Thịnh vượng").
+- Dates localize (July 2026 → Tháng 7 2026; weekday row S M T W T F S → CN T2 T3 T4 T5 T6 T7 ordering kept Sunday-first).
+
 ## Interaction rules (Airbnb DNA)
 
 - Everything tappable looks tappable: full-row tap targets, chevrons on list rows, pressed states.

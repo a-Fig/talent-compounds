@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Sheet, Button } from "@/components";
 import type { Creator } from "@/data";
 import { PLATFORM_FEE_RATE, studios as allStudios } from "@/data";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { formatJulyDate } from "@/i18n/dates";
 import { Stepper } from "./Stepper";
 import { StepService } from "./StepService";
 import { StepStudio } from "./StepStudio";
@@ -10,7 +12,6 @@ import { StepConfirm } from "./StepConfirm";
 import {
   INITIAL_BOOKING_STATE,
   STEPS,
-  formatJulyDate,
   type BookingState,
   type Step,
 } from "./types";
@@ -46,6 +47,7 @@ const LOCK_ICON = (
  * starts fresh.
  */
 export function BookingSheet({ creator, open, onClose, preselectServiceId }: BookingSheetProps) {
+  const { t, lang } = useLanguage();
   const [stepIndex, setStepIndex] = useState(0);
   const [furthestIndex, setFurthestIndex] = useState(0);
   const [booking, setBooking] = useState<BookingState>(INITIAL_BOOKING_STATE);
@@ -70,11 +72,18 @@ export function BookingSheet({ creator, open, onClose, preselectServiceId }: Boo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, preselectServiceId, creator.services]);
 
+  const timeLabel = (time: BookingState["time"]): string => {
+    if (!time) return "";
+    return time === "morning" || time === "afternoon" || time === "evening"
+      ? t.booking.timeChips[time]
+      : time;
+  };
+
   const dateTimeLabel =
     booking.day && booking.time
-      ? `${formatJulyDate(booking.day)} · ${booking.time}`
+      ? `${formatJulyDate(booking.day, lang)} · ${timeLabel(booking.time)}`
       : booking.day
-      ? formatJulyDate(booking.day)
+      ? formatJulyDate(booking.day, lang)
       : "";
 
   const canContinueService = Boolean(booking.service && booking.day && booking.time);
@@ -115,12 +124,13 @@ export function BookingSheet({ creator, open, onClose, preselectServiceId }: Boo
   const primaryLabel =
     step === "payment" ? (
       <>
-        {LOCK_ICON}CONFIRM &amp; PAY
+        {LOCK_ICON}
+        {t.booking.confirmAndPay}
       </>
     ) : step === "confirm" ? (
-      "Done"
+      t.booking.done
     ) : (
-      "Continue"
+      t.booking.continue_
     );
 
   const primaryDisabled =
@@ -130,7 +140,7 @@ export function BookingSheet({ creator, open, onClose, preselectServiceId }: Boo
     <Sheet
       open={open}
       onClose={handleClose}
-      title="Book Your Appointment"
+      title={t.booking.sheetTitle}
       titleStyle="caps"
       footer={
         <div className="flex flex-col gap-2">
@@ -139,7 +149,7 @@ export function BookingSheet({ creator, open, onClose, preselectServiceId }: Boo
           </Button>
           {step === "payment" && (
             <p className="text-center text-[11px] text-taupe">
-              Secure payments. Fair by design.
+              {t.booking.securePayments}
             </p>
           )}
         </div>
@@ -150,7 +160,7 @@ export function BookingSheet({ creator, open, onClose, preselectServiceId }: Boo
           <button
             type="button"
             onClick={goBack}
-            aria-label="Back"
+            aria-label={t.booking.back}
             className="w-8 h-8 -ml-1 rounded-full flex items-center justify-center flex-shrink-0"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">

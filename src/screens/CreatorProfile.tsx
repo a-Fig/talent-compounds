@@ -13,6 +13,7 @@ import {
 } from "@/components";
 import { getCreatorById } from "@/data";
 import { formatFollowers, formatUSD } from "@/lib/format";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { BookingSheet } from "./booking/BookingSheet";
 import { CoverCarousel } from "./profile/CoverCarousel";
 import { ShareToast } from "./profile/ShareToast";
@@ -25,6 +26,7 @@ import { ShareToast } from "./profile/ShareToast";
 export function CreatorProfile() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { t, lang } = useLanguage();
   const [bookingOpen, setBookingOpen] = useState(false);
   const [preselectServiceId, setPreselectServiceId] = useState<string | undefined>(undefined);
   const [liked, setLiked] = useState(false);
@@ -49,9 +51,9 @@ export function CreatorProfile() {
   if (!creator) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-3 px-8 text-center">
-        <p className="font-serif text-xl text-ink">Creator not found</p>
+        <p className="font-serif text-xl text-ink">{t.common.creatorNotFound}</p>
         <Button variant="secondary" onClick={() => navigate("/")}>
-          Back to Discover
+          {t.common.backToDiscover}
         </Button>
       </div>
     );
@@ -70,7 +72,7 @@ export function CreatorProfile() {
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
-      <ShareToast visible={toastVisible} message="Link copied" />
+      <ShareToast visible={toastVisible} message={t.common.linkCopied} />
 
       <div className="flex-1 overflow-y-auto no-scrollbar">
         <CoverCarousel
@@ -99,32 +101,34 @@ export function CreatorProfile() {
             {creator.verified && <VerifiedBadge />}
           </div>
           <p className="text-sm text-taupe font-medium mt-1">
-            {creator.role} · {creator.city}, {creator.state}
+            {creator.role[lang]} · {creator.city}, {creator.state}
           </p>
           <div className="flex items-center gap-1.5 text-[13px] text-ink mt-2 pb-4 border-b border-ink/10">
             <Stars rating={creator.rating} reviewCount={creator.reviewCount} />
             <span className="text-taupe">·</span>
-            <span className="text-taupe">{formatFollowers(creator.followers)} followers</span>
+            <span className="text-taupe">
+              {formatFollowers(creator.followers)} {t.common.followers}
+            </span>
           </div>
 
           <div className="flex flex-wrap gap-2 mt-4">
             {creator.tags.map((tag) => (
-              <Chip key={tag} label={tag} uppercase />
+              <Chip key={tag.en} label={tag[lang]} uppercase />
             ))}
           </div>
 
           <p className="text-sm text-ink/80 leading-relaxed mt-4 pb-5 border-b border-ink/10">
-            {creator.bio}
+            {creator.bio[lang]}
           </p>
 
-          <SectionHeader title="Portfolio" onSeeAll={() => {}} className="mt-5 mb-3" />
+          <SectionHeader title={t.profile.portfolio} onSeeAll={() => {}} className="mt-5 mb-3" />
           <div className="grid grid-cols-2 gap-2.5 pb-5 border-b border-ink/10">
             {creator.portfolio.slice(0, 6).map((src, i) => (
               <Photo key={`${src}-${i}`} src={src} alt={`${creator.name} portfolio ${i + 1}`} aspectRatio="1/1" />
             ))}
           </div>
 
-          <p className="font-serif text-xl font-bold text-ink mt-5 mb-2">Services</p>
+          <p className="font-serif text-xl font-bold text-ink mt-5 mb-2">{t.profile.services}</p>
           <div className="flex flex-col border-b border-ink/10">
             {creator.services.map((s) => (
               <button
@@ -136,8 +140,10 @@ export function CreatorProfile() {
                   <Photo src={s.photo} alt="" aspectRatio="1/1" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-ink truncate">{s.name}</p>
-                  <p className="text-xs text-taupe mt-0.5">{s.durationMin} min</p>
+                  <p className="text-sm font-semibold text-ink truncate">{s.name[lang]}</p>
+                  <p className="text-xs text-taupe mt-0.5">
+                    {s.durationMin} {t.common.min}
+                  </p>
                 </div>
                 <span className="text-sm font-bold text-ink flex-shrink-0">
                   {formatUSD(s.price)}
@@ -155,14 +161,14 @@ export function CreatorProfile() {
             ))}
           </div>
 
-          <SectionHeader title="Creator Assets" className="mt-5 mb-3" />
+          <SectionHeader title={t.profile.creatorAssets} className="mt-5 mb-3" />
           <div className="flex gap-3 pb-5">
             {creator.products.slice(0, 2).map((p) => (
               <Card key={p.id} padded={false} className="flex-1 overflow-hidden min-w-0">
                 <Photo src={p.photo} alt="" aspectRatio="16/11" rounded="rounded-none" />
                 <div className="p-3">
                   <p className="text-[13px] font-semibold text-ink leading-snug line-clamp-2">
-                    {p.name}
+                    {p.name[lang]}
                   </p>
                   <p className="text-xs text-taupe mt-1.5">{formatUSD(p.price)}</p>
                 </div>
@@ -175,13 +181,12 @@ export function CreatorProfile() {
       <StickyBar
         left={
           <>
-            <span className="text-sm font-bold text-ink">from {formatUSD(minPrice)}</span>
-            <span className="text-xs text-taupe underline underline-offset-2">
-              {minDuration} min
+            <span className="text-sm font-bold text-ink">
+              {t.profile.fromPrice(formatUSD(minPrice), `${minDuration} ${t.common.min}`)}
             </span>
           </>
         }
-        right={<Button onClick={() => openBooking(undefined)}>Book now</Button>}
+        right={<Button onClick={() => openBooking(undefined)}>{t.profile.bookNow}</Button>}
       />
 
       <BookingSheet

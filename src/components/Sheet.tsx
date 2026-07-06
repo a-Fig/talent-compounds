@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { useT } from "@/i18n/LanguageProvider";
 
 // React 18's DOM typings don't yet include the `inert` boolean attribute, so
 // this augmentation lets us set it as a normal JSX prop below. `inert` marks
@@ -31,6 +32,7 @@ export interface SheetProps {
  * single-column shell) and locks background scroll while open.
  */
 export function Sheet({ open, onClose, title, titleStyle = "serif", children, footer }: SheetProps) {
+  const t = useT();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -142,7 +144,7 @@ export function Sheet({ open, onClose, title, titleStyle = "serif", children, fo
         )}
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t.common.close}
           className="w-9 h-9 rounded-full bg-cream border border-ink/10 shadow-soft-sm flex items-center justify-center"
         >
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none">

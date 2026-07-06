@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "@/i18n/LanguageProvider";
 
 export interface SectionHeaderProps {
   title: string;
@@ -8,6 +9,7 @@ export interface SectionHeaderProps {
 }
 
 export function SectionHeader({ title, onSeeAll, seeAllHref, className = "" }: SectionHeaderProps) {
+  const t = useT();
   const showSeeAll = Boolean(onSeeAll || seeAllHref);
 
   return (
@@ -21,14 +23,14 @@ export function SectionHeader({ title, onSeeAll, seeAllHref, className = "" }: S
             href={seeAllHref}
             className="text-gold text-sm font-semibold whitespace-nowrap active:opacity-60 transition-opacity motion-reduce:transition-none"
           >
-            See all
+            {t.common.seeAll}
           </a>
         ) : (
           <button
             onClick={onSeeAll}
             className="text-gold text-sm font-semibold whitespace-nowrap active:opacity-60 transition-opacity motion-reduce:transition-none"
           >
-            See all
+            {t.common.seeAll}
           </button>
         ))}
     </div>

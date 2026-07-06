@@ -29,10 +29,10 @@ export default function App() {
           <Route path="/creator/:id" element={<CreatorProfile />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/dashboard/:tab" element={<Dashboard />} />
-          <Route path="/bookings" element={<ComingSoon label="Bookings" />} />
-          <Route path="/messages" element={<ComingSoon label="Messages" />} />
-          <Route path="/saved" element={<ComingSoon label="Saved" />} />
-          <Route path="*" element={<ComingSoon label="Not Found" />} />
+          <Route path="/bookings" element={<ComingSoon labelKey="bookings" />} />
+          <Route path="/messages" element={<ComingSoon labelKey="messages" />} />
+          <Route path="/saved" element={<ComingSoon labelKey="saved" />} />
+          <Route path="*" element={<ComingSoon labelKey="notFound" />} />
         </Routes>
 
         {!hideNav && <BottomNav variant={isCreatorSide ? "creator" : "client"} />}

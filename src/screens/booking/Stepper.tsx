@@ -1,5 +1,6 @@
 import React from "react";
-import { STEPS, STEP_LABELS, type Step } from "./types";
+import { useT } from "@/i18n/LanguageProvider";
+import { STEPS, type Step } from "./types";
 
 export interface StepperProps {
   currentStep: Step;
@@ -14,6 +15,7 @@ export interface StepperProps {
  * back; current/future are not.
  */
 export function Stepper({ currentStep, furthestIndex, onStepTap }: StepperProps) {
+  const t = useT();
   const currentIndex = STEPS.indexOf(currentStep);
 
   return (
@@ -61,7 +63,7 @@ export function Stepper({ currentStep, furthestIndex, onStepTap }: StepperProps)
                   isCurrent ? "text-ink" : isCompleted ? "text-ink/70" : "text-taupe"
                 }`}
               >
-                {STEP_LABELS[step]}
+                {t.booking.stepLabels[step]}
               </span>
             </button>
             {!isLast && (

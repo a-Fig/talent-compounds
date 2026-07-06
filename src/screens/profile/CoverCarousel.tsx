@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Photo } from "@/components";
+import { useT } from "@/i18n/LanguageProvider";
 
 export interface CoverCarouselProps {
   photos: string[];
@@ -23,6 +24,7 @@ export function CoverCarousel({
   liked,
   onToggleLike,
 }: CoverCarouselProps) {
+  const t = useT();
   const [index, setIndex] = useState(0);
   const slides = photos.length > 0 ? photos : [undefined];
 
@@ -70,7 +72,7 @@ export function CoverCarousel({
 
       <button
         onClick={onBack}
-        aria-label="Back"
+        aria-label={t.profile.back}
         className="absolute top-4 left-4 w-9 h-9 rounded-full bg-cream shadow-soft-sm flex items-center justify-center active:scale-95 transition-transform"
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -87,7 +89,7 @@ export function CoverCarousel({
       <div className="absolute top-4 right-4 flex items-center gap-2">
         <button
           onClick={onShare}
-          aria-label="Share"
+          aria-label={t.profile.share}
           className="w-9 h-9 rounded-full bg-cream shadow-soft-sm flex items-center justify-center active:scale-95 transition-transform"
         >
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
@@ -102,7 +104,7 @@ export function CoverCarousel({
         </button>
         <button
           onClick={onToggleLike}
-          aria-label={liked ? "Unsave" : "Save"}
+          aria-label={liked ? t.profile.unsave : t.profile.save}
           className="w-9 h-9 rounded-full bg-cream shadow-soft-sm flex items-center justify-center active:scale-95 transition-transform"
         >
           <svg width="16" height="16" viewBox="0 0 17 17" fill="none">

@@ -10,3 +10,4 @@ export * from "./Sheet";
 export * from "./Photo";
 export * from "./VerifiedBadge";
 export * from "./Wordmark";
+export * from "./LangToggle";

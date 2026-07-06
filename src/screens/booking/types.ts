@@ -4,22 +4,21 @@ export type Step = "service" | "studio" | "payment" | "confirm";
 
 export const STEPS: Step[] = ["service", "studio", "payment", "confirm"];
 
-export const STEP_LABELS: Record<Step, string> = {
-  service: "Service",
-  studio: "Studio",
-  payment: "Payment",
-  confirm: "Confirm",
-};
-
 export type WhenMode = "dates" | "flexible";
 
+// Time-of-day chips (Morning/Afternoon/Evening) are translated via
+// t.booking.timeChips; the fixed clock times (10:00/1:30/4:00) are locale-
+// invariant digits and render as-is regardless of language.
 export type TimeChoice =
-  | "Morning"
-  | "Afternoon"
-  | "Evening"
+  | "morning"
+  | "afternoon"
+  | "evening"
   | "10:00"
   | "1:30"
   | "4:00";
+
+export const TIME_OF_DAY_CHOICES: readonly TimeChoice[] = ["morning", "afternoon", "evening"];
+export const CLOCK_TIME_CHOICES: readonly TimeChoice[] = ["10:00", "1:30", "4:00"];
 
 export interface BookingState {
   service: Service | null;
@@ -36,7 +35,3 @@ export const INITIAL_BOOKING_STATE: BookingState = {
   time: null,
   studio: null,
 };
-
-export function formatJulyDate(day: number): string {
-  return `July ${day}, 2026`;
-}

@@ -2,6 +2,7 @@ import React from "react";
 import { Card, Photo } from "@/components";
 import type { Service } from "@/data";
 import { formatUSD } from "@/lib/format";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export interface StepPaymentProps {
   service: Service;
@@ -10,25 +11,26 @@ export interface StepPaymentProps {
 }
 
 export function StepPayment({ service, dateTimeLabel, platformFeeRate }: StepPaymentProps) {
+  const { t, lang } = useLanguage();
   const platformFee = service.price * platformFeeRate;
   const total = service.price + platformFee;
 
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <p className="font-serif text-lg font-bold text-ink mb-3">Service Summary</p>
+        <p className="font-serif text-lg font-bold text-ink mb-3">{t.booking.serviceSummary}</p>
         <Card className="flex items-center gap-3">
           <Photo
             src={service.photo}
-            alt={service.name}
+            alt={service.name[lang]}
             aspectRatio="1/1"
             rounded="rounded-xl"
             className="w-16 h-16 flex-shrink-0"
           />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-ink truncate">{service.name}</p>
+            <p className="text-sm font-semibold text-ink truncate">{service.name[lang]}</p>
             <p className="text-xs text-taupe mt-0.5">
-              {service.durationMin} min · {dateTimeLabel}
+              {service.durationMin} {t.common.min} · {dateTimeLabel}
             </p>
             <p className="text-sm font-bold text-ink mt-1 tabular-nums">
               {formatUSD(service.price)}
@@ -38,25 +40,25 @@ export function StepPayment({ service, dateTimeLabel, platformFeeRate }: StepPay
       </div>
 
       <div>
-        <p className="font-serif text-lg font-bold text-ink mb-3">Transparent Payment</p>
+        <p className="font-serif text-lg font-bold text-ink mb-3">{t.booking.transparentPayment}</p>
         <Card>
           <div className="flex items-center justify-between text-sm py-1.5">
-            <span className="text-taupe">Service Price</span>
+            <span className="text-taupe">{t.booking.servicePrice}</span>
             <span className="text-ink tabular-nums">{formatUSD(service.price, { cents: true })}</span>
           </div>
           <div className="flex items-center justify-between text-sm py-1.5">
-            <span className="text-taupe">Platform Fee</span>
+            <span className="text-taupe">{t.booking.platformFee}</span>
             <span className="text-ink tabular-nums">{formatUSD(platformFee, { cents: true })}</span>
           </div>
           <div className="flex items-center justify-between text-base py-2.5 mt-1 border-t border-ink/10 font-bold text-ink">
-            <span>Total</span>
+            <span>{t.booking.total}</span>
             <span className="tabular-nums">{formatUSD(total, { cents: true })}</span>
           </div>
         </Card>
       </div>
 
       <div>
-        <p className="font-serif text-lg font-bold text-ink mb-3">Payment Method</p>
+        <p className="font-serif text-lg font-bold text-ink mb-3">{t.booking.paymentMethod}</p>
         <Card
           as="div"
           className="w-full flex items-center gap-3 text-left"

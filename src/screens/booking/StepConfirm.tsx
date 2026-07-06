@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Card, Photo } from "@/components";
 import type { Service, Studio } from "@/data";
 import { formatUSD } from "@/lib/format";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 export interface StepConfirmProps {
   creatorName: string;
@@ -18,6 +19,7 @@ export function StepConfirm({
   dateTimeLabel,
   platformFeeRate,
 }: StepConfirmProps) {
+  const { t, lang } = useLanguage();
   const platformFee = service.price * platformFeeRate;
   const total = service.price + platformFee;
 
@@ -50,36 +52,35 @@ export function StepConfirm({
         </svg>
       </div>
 
-      <h3 className="font-serif text-2xl font-bold text-ink mb-2">Booked!</h3>
+      <h3 className="font-serif text-2xl font-bold text-ink mb-2">{t.booking.booked}</h3>
       <p className="text-sm text-taupe max-w-[260px] leading-relaxed mb-6">
-        {creatorName} will confirm shortly. You'll get a message when your appointment is
-        accepted.
+        {t.booking.confirmShortly(creatorName)}
       </p>
 
       <Card className="w-full text-left">
         <div className="flex items-center gap-3 pb-3 border-b border-ink/10">
           <Photo
             src={service.photo}
-            alt={service.name}
+            alt={service.name[lang]}
             aspectRatio="1/1"
             rounded="rounded-xl"
             className="w-14 h-14 flex-shrink-0"
           />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-ink truncate">{service.name}</p>
+            <p className="text-sm font-semibold text-ink truncate">{service.name[lang]}</p>
             <p className="text-xs text-taupe mt-0.5">
-              {service.durationMin} min · {dateTimeLabel}
+              {service.durationMin} {t.common.min} · {dateTimeLabel}
             </p>
           </div>
         </div>
 
         <div className="flex items-center justify-between text-sm py-2 border-b border-ink/10">
-          <span className="text-taupe">Studio</span>
+          <span className="text-taupe">{t.booking.studioLabel}</span>
           <span className="text-ink font-semibold">{studio ? studio.name : "—"}</span>
         </div>
 
         <div className="flex items-center justify-between text-base py-2.5 font-bold text-ink">
-          <span>Total</span>
+          <span>{t.booking.total}</span>
           <span className="tabular-nums">{formatUSD(total, { cents: true })}</span>
         </div>
       </Card>

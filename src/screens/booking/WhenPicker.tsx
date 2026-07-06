@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { Card } from "@/components";
-import type { TimeChoice, WhenMode } from "./types";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { CLOCK_TIME_CHOICES, TIME_OF_DAY_CHOICES, type TimeChoice, type WhenMode } from "./types";
 
 export interface WhenPickerProps {
   whenMode: WhenMode;
@@ -11,21 +12,15 @@ export interface WhenPickerProps {
   onTimeChange: (time: TimeChoice) => void;
 }
 
-const DOW = ["S", "M", "T", "W", "T", "F", "S"];
 // July 2026: the 1st falls on a Wednesday (index 3).
 const FIRST_DOW = 3;
+const MONTH_INDEX = 6; // July, 0-based
+const YEAR = 2026;
 const DAYS_IN_MONTH = 31;
 // Treat days before the 6th as already past, matching the reference demo.
 const FIRST_SELECTABLE_DAY = 6;
 
-const TIME_CHOICES: TimeChoice[] = [
-  "Morning",
-  "Afternoon",
-  "Evening",
-  "10:00",
-  "1:30",
-  "4:00",
-];
+const TIME_CHOICES: TimeChoice[] = [...TIME_OF_DAY_CHOICES, ...CLOCK_TIME_CHOICES];
 
 /**
  * Airbnb-style "When?" card: segmented Dates/Flexible toggle, S M T W T F S
@@ -40,6 +35,7 @@ export function WhenPicker({
   time,
   onTimeChange,
 }: WhenPickerProps) {
+  const { t } = useLanguage();
   const cells = useMemo(() => {
     const out: Array<{ day: number | null; muted: boolean }> = [];
     for (let e = 0; e < FIRST_DOW; e++) out.push({ day: null, muted: false });
@@ -49,9 +45,15 @@ export function WhenPicker({
     return out;
   }, []);
 
+  const modeLabels: Record<WhenMode, string> = { dates: t.booking.dates, flexible: t.booking.flexible };
+  const timeChoiceLabel = (choice: TimeChoice): string =>
+    choice === "morning" || choice === "afternoon" || choice === "evening"
+      ? t.booking.timeChips[choice]
+      : choice;
+
   return (
     <Card className="!p-5">
-      <h3 className="font-serif text-xl font-bold text-ink mb-4">When?</h3>
+      <h3 className="font-serif text-xl font-bold text-ink mb-4">{t.booking.when}</h3>
 
       <div className="flex bg-tan rounded-full p-1 mb-5">
         {(["dates", "flexible"] as WhenMode[]).map((mode) => (
@@ -59,11 +61,11 @@ export function WhenPicker({
             key={mode}
             type="button"
             onClick={() => onWhenModeChange(mode)}
-            className={`flex-1 rounded-full py-2.5 text-[13px] font-semibold capitalize transition-colors ${
+            className={`flex-1 rounded-full py-2.5 text-[13px] font-semibold transition-colors ${
               whenMode === mode ? "bg-cream text-ink shadow-soft-sm" : "text-taupe"
             }`}
           >
-            {mode}
+            {modeLabels[mode]}
           </button>
         ))}
       </div>
@@ -71,7 +73,7 @@ export function WhenPicker({
       {whenMode === "dates" ? (
         <>
           <div className="grid grid-cols-7 text-center text-xs font-semibold text-taupe mb-2">
-            {DOW.map((d, i) => (
+            {t.booking.weekdayHeader.map((d, i) => (
               <span key={`${d}-${i}`}>{d}</span>
             ))}
           </div>
@@ -98,12 +100,12 @@ export function WhenPicker({
               )
             )}
           </div>
-          <p className="text-center text-xs font-semibold text-taupe mt-3.5">July 2026</p>
+          <p className="text-center text-xs font-semibold text-taupe mt-3.5">
+            {t.booking.monthTitle(MONTH_INDEX, YEAR)}
+          </p>
         </>
       ) : (
-        <p className="text-center text-sm text-taupe py-8">
-          Flexible dates — we'll match you within a few days of availability.
-        </p>
+        <p className="text-center text-sm text-taupe py-8">{t.booking.flexibleHint}</p>
       )}
 
       <div className="flex flex-wrap gap-2 mt-5">
@@ -118,7 +120,7 @@ export function WhenPicker({
                 : "border-ink/15 bg-cream text-ink"
             }`}
           >
-            {choice}
+            {timeChoiceLabel(choice)}
           </button>
         ))}
       </div>
