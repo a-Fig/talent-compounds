@@ -1,0 +1,870 @@
+<style>
+  /* ============ TALENT COMPOUNDS — Airbnb-clone (variant D) ============ */
+  :root{
+    --white:#FFFFFF;
+    --ivory:#F7F5F0;
+    --ink:#0B0B0C;
+    --taupe:#A89A8B;
+    --gold:#D4B98A;
+    --line:#ECE8E1;
+    --shadow: 0 6px 22px rgba(11,11,12,.08);
+    --shadow-sm: 0 2px 10px rgba(11,11,12,.06);
+    --serif:"Playfair Display", Didot, "Bodoni MT", Georgia, serif;
+    --sans:Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  .tc-stage{
+    min-height:100vh;
+    width:100%;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #efece6 0%, #e7e3db 45%, #e2ded5 100%);
+    display:flex; align-items:center; justify-content:center;
+    padding:28px 12px;
+    font-family:var(--sans);
+    color:var(--ink);
+  }
+
+  /* ---------- Phone frame ---------- */
+  .tc-phone{
+    position:relative;
+    width:390px; height:820px;
+    background:var(--white);
+    border-radius:44px;
+    box-shadow:
+      0 1px 0 2px #dfdbd2,
+      0 30px 60px rgba(11,11,12,.22),
+      0 10px 20px rgba(11,11,12,.10);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .tc-notch{
+    position:absolute; top:10px; left:50%; transform:translateX(-50%);
+    width:128px; height:28px; background:var(--ink);
+    border-radius:16px; z-index:60;
+  }
+  .tc-statusbar{
+    height:52px; flex:0 0 52px;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 26px 0 30px;
+    font-size:14px; font-weight:600; letter-spacing:.2px;
+    z-index:55; position:relative;
+  }
+  .tc-statusbar .sb-icons{display:flex; gap:6px; align-items:center;}
+  .sb-icons svg{display:block;}
+
+  /* ---------- Screen container ---------- */
+  .tc-viewport{
+    position:relative; flex:1 1 auto; overflow:hidden;
+  }
+  .tc-screen{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    background:var(--white);
+    opacity:0; visibility:hidden;
+    transform:translateX(12px);
+    transition:opacity .28s ease, transform .28s ease, visibility .28s;
+    pointer-events:none;
+  }
+  .tc-screen.active{
+    opacity:1; visibility:visible; transform:none; pointer-events:auto;
+  }
+  .tc-scroll{
+    flex:1 1 auto; overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+  }
+  .tc-scroll::-webkit-scrollbar{width:0; height:0;}
+
+  /* ---------- Bottom nav ---------- */
+  .tc-nav{
+    flex:0 0 auto;
+    display:flex; align-items:stretch; justify-content:space-around;
+    padding:8px 6px 22px;
+    border-top:1px solid var(--line);
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(6px);
+  }
+  .tc-nav button{
+    border:0; background:transparent; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:5px;
+    padding:4px 6px; flex:1;
+    color:var(--taupe); font-family:var(--sans);
+    font-size:10px; font-weight:600; letter-spacing:.2px;
+  }
+  .tc-nav button svg{stroke:var(--taupe); transition:stroke .2s;}
+  .tc-nav button.on{color:var(--gold);}
+  .tc-nav button.on svg{stroke:var(--gold);}
+
+  /* ---------- Home / Discover ---------- */
+  .home-head{padding:6px 20px 0;}
+  .search-pill{
+    display:flex; align-items:center; gap:12px;
+    height:56px; padding:0 20px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:30px;
+    box-shadow:var(--shadow-sm);
+  }
+  .search-pill svg{flex:0 0 auto; stroke:var(--ink);}
+  .search-pill .sp-text{display:flex; flex-direction:column; line-height:1.15;}
+  .search-pill .sp-main{font-size:14px; font-weight:600; color:var(--ink);}
+  .search-pill .sp-sub{font-size:12px; color:var(--taupe); margin-top:1px;}
+
+  .cat-tabs{
+    display:flex; gap:30px; padding:16px 20px 0;
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;
+  }
+  .cat-tabs::-webkit-scrollbar{display:none;}
+  .cat{
+    background:transparent; border:0; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding:0 0 12px; flex:0 0 auto;
+    color:var(--taupe); font-family:var(--sans);
+    font-size:12px; font-weight:600;
+    border-bottom:2px solid transparent;
+  }
+  .cat svg{stroke:var(--taupe); transition:stroke .2s;}
+  .cat.on{color:var(--ink); border-bottom-color:var(--ink);}
+  .cat.on svg{stroke:var(--ink);}
+
+  .section-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 20px 14px;
+  }
+  .section-head h2{
+    margin:0; font-family:var(--serif);
+    font-size:22px; font-weight:700; letter-spacing:-.2px;
+    line-height:1.15; max-width:78%;
+  }
+  .round-arrow{
+    flex:0 0 auto; width:36px; height:36px; border-radius:50%;
+    background:var(--ivory); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .round-arrow svg{stroke:var(--ink);}
+
+  .carousel{
+    display:flex; gap:16px; padding:0 20px 8px;
+    overflow-x:auto; scroll-snap-type:x mandatory;
+  }
+  .carousel::-webkit-scrollbar{display:none;}
+  .card{
+    flex:0 0 62%; scroll-snap-align:start;
+    cursor:pointer;
+  }
+  .card-img{
+    position:relative; width:100%; aspect-ratio:1/1;
+    border-radius:16px; overflow:hidden;
+    box-shadow:var(--shadow-sm);
+  }
+  .card-img .mono{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:40px; color:rgba(11,11,12,.16);
+    letter-spacing:1px;
+  }
+  .badge-fav{
+    position:absolute; top:12px; left:12px;
+    background:var(--white); color:var(--ink);
+    font-size:11px; font-weight:700; letter-spacing:.1px;
+    padding:6px 11px; border-radius:20px;
+    box-shadow:var(--shadow-sm);
+  }
+  .heart{
+    position:absolute; top:11px; right:11px;
+    width:30px; height:30px; border:0; background:transparent; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .heart svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.3));}
+  .card-meta{padding:11px 2px 0;}
+  .card-name{font-family:var(--serif); font-size:16px; font-weight:600; color:var(--ink);}
+  .card-sub{font-size:13px; color:var(--taupe); margin-top:3px; line-height:1.3;}
+  .card-sub .star{color:var(--gold); font-weight:600;}
+
+  /* ---------- Profile ---------- */
+  .prof-hero{
+    position:relative; width:100%; height:340px;
+  }
+  .float-btn{
+    position:absolute; top:16px; width:38px; height:38px; border-radius:50%;
+    background:var(--white); border:0; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 8px rgba(11,11,12,.18);
+    z-index:5;
+  }
+  .float-btn svg{stroke:var(--ink);}
+  .float-btn.back{left:16px;}
+  .float-btn.share{right:60px;}
+  .float-btn.save{right:16px;}
+  .prof-body{padding:22px 22px 0;}
+  .prof-name{
+    font-family:var(--serif); font-size:26px; font-weight:700;
+    display:flex; align-items:center; gap:8px; letter-spacing:-.3px;
+  }
+  .verified svg{display:block;}
+  .prof-role{font-size:14.5px; color:var(--ink); margin-top:6px; font-weight:500;}
+  .prof-meta{
+    font-size:13.5px; color:var(--ink); margin-top:10px;
+    padding-bottom:18px; border-bottom:1px solid var(--line);
+  }
+  .prof-meta .star{color:var(--gold);}
+  .prof-meta .sep{color:var(--taupe);}
+  .chips{display:flex; flex-wrap:wrap; gap:9px; padding:18px 0;}
+  .chip{
+    font-size:12.5px; font-weight:600; color:var(--ink);
+    padding:8px 14px; border:1px solid var(--line);
+    border-radius:20px; background:var(--white);
+  }
+  .bio{font-size:14.5px; line-height:1.55; color:#37343a; padding-bottom:20px; border-bottom:1px solid var(--line);}
+  .block-title{font-family:var(--serif); font-size:20px; font-weight:700; margin:22px 0 14px;}
+  .portfolio{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+  }
+  .pf-tile{aspect-ratio:1/1; border-radius:12px; box-shadow:var(--shadow-sm);}
+
+  .service-row{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 0; border-bottom:1px solid var(--line); cursor:pointer;
+  }
+  .service-row:last-child{border-bottom:0;}
+  .svc-thumb{width:56px; height:56px; border-radius:12px; flex:0 0 auto; box-shadow:var(--shadow-sm);}
+  .svc-info{flex:1 1 auto;}
+  .svc-name{font-size:15px; font-weight:600;}
+  .svc-sub{font-size:13px; color:var(--taupe); margin-top:3px;}
+  .svc-chev svg{stroke:var(--taupe);}
+
+  .assets{display:flex; gap:14px; padding-bottom:20px;}
+  .asset-card{
+    flex:1; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    box-shadow:var(--shadow-sm); background:var(--white); cursor:pointer;
+  }
+  .asset-img{width:100%; aspect-ratio:16/11;}
+  .asset-body{padding:11px 13px 14px;}
+  .asset-name{font-size:13.5px; font-weight:600; line-height:1.25;}
+  .asset-price{font-size:13px; color:var(--taupe); margin-top:5px;}
+
+  /* Sticky book bar */
+  .book-bar{
+    flex:0 0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px 26px;
+    border-top:1px solid var(--line);
+    background:var(--white);
+  }
+  .book-bar .bb-left{display:flex; flex-direction:column;}
+  .bb-price{font-size:15px; font-weight:700;}
+  .bb-sub{font-size:12.5px; color:var(--taupe); margin-top:2px; text-decoration:underline; text-underline-offset:2px;}
+  .btn-black{
+    background:var(--ink); color:var(--white);
+    border:0; border-radius:12px; cursor:pointer;
+    font-family:var(--sans); font-size:15px; font-weight:600;
+    padding:15px 28px;
+  }
+  .btn-black:active{transform:scale(.98);}
+
+  /* ---------- Booking sheet ---------- */
+  .sheet{
+    position:absolute; inset:0; z-index:80;
+    background:var(--ivory);
+    display:flex; flex-direction:column;
+    transform:translateY(100%);
+    transition:transform .34s cubic-bezier(.32,.72,0,1);
+    visibility:hidden;
+  }
+  .sheet.up{transform:translateY(0); visibility:visible;}
+  .sheet-top{
+    display:flex; align-items:center; justify-content:flex-end;
+    padding:16px 18px 6px;
+  }
+  .x-btn{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--white); border:1px solid var(--line); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-sm);
+  }
+  .x-btn svg{stroke:var(--ink);}
+  .sheet-scroll{flex:1 1 auto; overflow-y:auto; padding:4px 18px 14px;}
+  .sheet-scroll::-webkit-scrollbar{display:none;}
+
+  .collapsed-field{
+    display:flex; align-items:center; justify-content:space-between;
+    background:var(--white); border:1px solid var(--line);
+    border-radius:16px; padding:15px 20px;
+    box-shadow:var(--shadow-sm); margin-bottom:14px;
+  }
+  .cf-label{font-size:13px; color:var(--taupe); font-weight:600;}
+  .cf-value{font-size:14px; color:var(--ink); font-weight:600; margin-top:2px;}
+
+  .when-card{
+    background:var(--white); border-radius:20px;
+    box-shadow:var(--shadow); padding:22px 20px 20px;
+  }
+  .when-title{font-family:var(--serif); font-size:24px; font-weight:700; margin:0 0 18px;}
+  .seg-toggle{
+    display:flex; background:var(--ivory); border-radius:26px;
+    padding:4px; margin-bottom:20px;
+  }
+  .seg-toggle button{
+    flex:1; border:0; background:transparent; cursor:pointer;
+    font-family:var(--sans); font-size:13.5px; font-weight:600;
+    color:var(--taupe); padding:10px 0; border-radius:22px;
+    transition:all .2s;
+  }
+  .seg-toggle button.on{background:var(--white); color:var(--ink); box-shadow:var(--shadow-sm);}
+
+  .cal-dow{
+    display:grid; grid-template-columns:repeat(7,1fr);
+    text-align:center; font-size:12px; font-weight:600; color:var(--taupe);
+    margin-bottom:8px;
+  }
+  .cal-grid{
+    display:grid; grid-template-columns:repeat(7,1fr); gap:2px 0;
+  }
+  .cal-day{
+    aspect-ratio:1/1; border:0; background:transparent; cursor:pointer;
+    font-family:var(--sans); font-size:14.5px; font-weight:500; color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%; position:relative;
+  }
+  .cal-day.empty{pointer-events:none;}
+  .cal-day.muted{color:#cfc8bd; pointer-events:none;}
+  .cal-day.sel{background:var(--ink); color:var(--white); font-weight:700;}
+
+  .time-chips{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;}
+  .time-chip{
+    border:1px solid var(--line); background:var(--white); cursor:pointer;
+    border-radius:22px; padding:9px 16px;
+    font-family:var(--sans); font-size:13px; font-weight:600; color:var(--ink);
+  }
+  .time-chip.on{border-color:var(--ink); background:var(--ink); color:var(--white);}
+
+  .sheet-foot{
+    flex:0 0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px 26px;
+    background:var(--ivory); border-top:1px solid var(--line);
+  }
+  .link-btn{
+    background:transparent; border:0; cursor:pointer;
+    font-family:var(--sans); font-size:15px; font-weight:700; color:var(--ink);
+    text-decoration:underline; text-underline-offset:3px;
+  }
+
+  /* Confirm step */
+  .confirm-card{
+    background:var(--white); border-radius:20px;
+    box-shadow:var(--shadow); padding:22px 20px;
+  }
+  .cc-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 0; border-bottom:1px solid var(--line);
+  }
+  .cc-row:last-of-type{border-bottom:0;}
+  .cc-k{font-size:14px; color:var(--taupe); font-weight:600;}
+  .cc-v{font-size:14.5px; color:var(--ink); font-weight:600;}
+  .price-block{margin-top:6px; padding-top:14px; border-top:1px solid var(--line);}
+  .price-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:7px 0; font-size:14px;
+  }
+  .price-row .pk{color:#37343a;}
+  .price-row.total{
+    margin-top:6px; padding-top:12px; border-top:1px solid var(--line);
+    font-size:16px; font-weight:700;
+  }
+
+  /* Success */
+  .success-wrap{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:60px 34px; height:100%;
+  }
+  .success-check{
+    width:88px; height:88px; border-radius:50%;
+    background:var(--ivory); border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:26px;
+    box-shadow:0 0 0 10px rgba(212,185,138,.14);
+  }
+  .success-title{font-family:var(--serif); font-size:26px; font-weight:700; margin:0 0 12px;}
+  .success-sub{font-size:15px; color:#37343a; line-height:1.55; max-width:270px;}
+  .success-meta{
+    margin-top:26px; width:100%;
+    background:var(--white); border:1px solid var(--line);
+    border-radius:16px; padding:16px 18px; text-align:left;
+    box-shadow:var(--shadow-sm);
+  }
+</style>
+
+<div class="tc-stage">
+  <div class="tc-phone">
+    <div class="tc-notch"></div>
+
+    <!-- Status bar -->
+    <div class="tc-statusbar">
+      <span>9:41</span>
+      <span class="sb-icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="var(--ink)"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M8 2.2C10 2.2 11.8 3 13.1 4.3M8 5.2C9.1 5.2 10.1 5.6 10.9 6.3M8 8.2h.01M2.9 4.3C4.2 3 6 2.2 8 2.2" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="1" y="1" width="20" height="10" rx="3" stroke="var(--ink)" stroke-width="1.2"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="var(--ink)"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="var(--ink)"/></svg>
+      </span>
+    </div>
+
+    <div class="tc-viewport">
+
+      <!-- ============ DISCOVER ============ -->
+      <section class="tc-screen active" id="screen-discover">
+        <div class="tc-scroll">
+          <div class="home-head">
+            <div class="search-pill">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="var(--ink)" stroke-width="1.7"/><path d="M12 12l4 4" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span class="sp-text">
+                <span class="sp-main">Search nail artists</span>
+                <span class="sp-sub">Los Angeles · Any date · Add service</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="cat-tabs" id="catTabs">
+            <button class="cat on" data-cat="Nails">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M8 4c0-1.1.9-2 2-2s2 .9 2 2v6H8V4z" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h4v6a2 2 0 01-2 2 2 2 0 01-2-2V9z" stroke="currentColor" stroke-width="1.5"/><path d="M8 4c-.6.4-1 1.2-1 2v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Nails
+            </button>
+            <button class="cat" data-cat="Hair">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 18c0-6 3-12 7-12s7 6 7 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 18c0-4 1.6-8 4-8s4 4 4 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Hair
+            </button>
+            <button class="cat" data-cat="Makeup">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="8" y="9" width="6" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9l2-6 2 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Makeup
+            </button>
+            <button class="cat" data-cat="Lashes">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 12c2.5 3 5.5 4.5 8 4.5S16.5 15 19 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 14l-1.5 3M11 16.5V20M16 14l1.5 3M8.4 15.8l-.8 3M13.6 15.8l.8 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              Lashes
+            </button>
+          </div>
+
+          <!-- Section 1 -->
+          <div class="section-head">
+            <h2>Popular artists in Los Angeles</h2>
+            <button class="round-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="carousel" id="carousel1"></div>
+
+          <!-- Section 2 -->
+          <div class="section-head">
+            <h2>Top-rated for 3D art</h2>
+            <button class="round-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="carousel" id="carousel2"></div>
+
+          <div style="height:14px;"></div>
+        </div>
+
+        <!-- Bottom nav -->
+        <nav class="tc-nav">
+          <button class="on">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M15 15l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Explore
+          </button>
+          <button>
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 18s-6.5-4.2-6.5-9A3.5 3.5 0 0111 6a3.5 3.5 0 016.5 3c0 4.8-6.5 9-6.5 9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Saved
+          </button>
+          <button>
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="4" y="4" width="14" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 3v3M14.5 3v3M4 9h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Bookings
+          </button>
+          <button>
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 5.5A1.5 1.5 0 015.5 4h11A1.5 1.5 0 0118 5.5v7A1.5 1.5 0 0116.5 14H8l-4 4V5.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Messages
+          </button>
+          <button>
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Profile
+          </button>
+        </nav>
+      </section>
+
+      <!-- ============ PROFILE ============ -->
+      <section class="tc-screen" id="screen-profile">
+        <div class="tc-scroll" id="profScroll">
+          <div class="prof-hero" id="profHero">
+            <button class="float-btn back" id="profBack"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3l-5 5 5 5" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="float-btn share"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M8 2L5.5 4.5M8 2l2.5 2.5M4 8v4.5A1.5 1.5 0 005.5 14h5a1.5 1.5 0 001.5-1.5V8" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="float-btn save" id="profSave"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 14.5S3 11 3 6.9A2.9 2.9 0 018.5 5a2.9 2.9 0 015.5 1.9c0 4.1-5.5 7.6-5.5 7.6z" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+          </div>
+
+          <div class="prof-body">
+            <div class="prof-name">
+              Luna Nguyen
+              <span class="verified"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 1.4 2.5-.3 1 2.3 2.2 1.2-.6 2.5.6 2.5-2.2 1.2-1 2.3-2.5-.3L10 18.5l-2.1-1.4-2.5.3-1-2.3L2.2 14l.6-2.5L2.2 9l2.2-1.2 1-2.3 2.5.3L10 1.5z" fill="var(--gold)"/><path d="M6.8 10l2.1 2.1 4.3-4.3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div class="prof-role">Nail Artist &amp; Educator · Los Angeles, CA</div>
+            <div class="prof-meta"><span class="star">★</span> 4.94 <span class="sep">·</span> 128 reviews <span class="sep">·</span> 2.3K followers</div>
+
+            <div class="chips">
+              <span class="chip">3D Art</span>
+              <span class="chip">Hand Painted</span>
+              <span class="chip">Luxury Gel</span>
+              <span class="chip">French</span>
+            </div>
+
+            <p class="bio">Award-winning nail artist specializing in sculptural 3D work and hand-painted detail. Ten years crafting couture sets for editorial, red carpet, and clients who want something no one else has.</p>
+
+            <div class="block-title">Portfolio</div>
+            <div class="portfolio" id="portfolio"></div>
+
+            <div class="block-title">Luna's services</div>
+            <div id="servicesList"></div>
+
+            <div class="block-title">Creator assets</div>
+            <div class="assets">
+              <div class="asset-card">
+                <div class="asset-img" style="background:linear-gradient(135deg,#e8d7c3,#cdb79a);"></div>
+                <div class="asset-body">
+                  <div class="asset-name">Luna's Press-On Collection</div>
+                  <div class="asset-price">$65</div>
+                </div>
+              </div>
+              <div class="asset-card">
+                <div class="asset-img" style="background:linear-gradient(135deg,#dfd3c6,#b7a58e);"></div>
+                <div class="asset-body">
+                  <div class="asset-name">3D Artistry Masterclass</div>
+                  <div class="asset-price">$129</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="height:14px;"></div>
+          </div>
+        </div>
+
+        <div class="book-bar">
+          <div class="bb-left">
+            <span class="bb-price">from $120</span>
+            <span class="bb-sub">60 min</span>
+          </div>
+          <button class="btn-black" id="openSheet">Book now</button>
+        </div>
+
+        <!-- ==== BOOKING SHEET ==== -->
+        <div class="sheet" id="bookSheet">
+          <div class="sheet-top">
+            <button class="x-btn" id="closeSheet"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 3l9 9M12 3l-9 9" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          </div>
+
+          <div class="sheet-scroll">
+            <!-- STEP 1: WHEN -->
+            <div id="stepWhen">
+              <div class="collapsed-field">
+                <span>
+                  <span class="cf-label">Service</span><br>
+                  <span class="cf-value" id="cfService">Signature Gel Set</span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="var(--taupe)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="when-card">
+                <h3 class="when-title">When?</h3>
+                <div class="seg-toggle" id="segToggle">
+                  <button class="on" data-seg="dates">Dates</button>
+                  <button data-seg="flexible">Flexible</button>
+                </div>
+                <div class="cal-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+                <div class="cal-grid" id="calGrid"></div>
+                <div style="font-size:13px;color:var(--taupe);text-align:center;margin-top:14px;font-weight:600;">July 2026</div>
+                <div class="time-chips" id="timeChips">
+                  <button class="time-chip on" data-time="Exact time">Exact time</button>
+                  <button class="time-chip" data-time="Morning">Morning</button>
+                  <button class="time-chip" data-time="Afternoon">Afternoon</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: CONFIRM -->
+            <div id="stepConfirm" style="display:none;">
+              <div class="collapsed-field">
+                <span>
+                  <span class="cf-label">Review &amp; confirm</span><br>
+                  <span class="cf-value">Luna Nguyen · Los Angeles</span>
+                </span>
+              </div>
+              <div class="confirm-card">
+                <div class="cc-row"><span class="cc-k">Service</span><span class="cc-v" id="confService">Signature Gel Set</span></div>
+                <div class="cc-row"><span class="cc-k">Date</span><span class="cc-v" id="confDate">Jul 18, 2026</span></div>
+                <div class="cc-row"><span class="cc-k">Time</span><span class="cc-v" id="confTime">Exact time</span></div>
+                <div class="price-block">
+                  <div class="price-row"><span class="pk">Service</span><span>$120</span></div>
+                  <div class="price-row"><span class="pk">Platform fee</span><span>$12</span></div>
+                  <div class="price-row total"><span>Total</span><span>$132</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: SUCCESS -->
+            <div id="stepSuccess" style="display:none;">
+              <div class="success-wrap">
+                <div class="success-check">
+                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M11 20.5l6 6 12-13" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3 class="success-title">Booked!</h3>
+                <p class="success-sub">Luna will confirm shortly. You'll get a message when your appointment is accepted.</p>
+                <div class="success-meta">
+                  <div class="cc-row" style="border-bottom:1px solid var(--line);"><span class="cc-k">Service</span><span class="cc-v">Signature Gel Set</span></div>
+                  <div class="cc-row"><span class="cc-k">Date</span><span class="cc-v" id="successDate">Jul 18, 2026</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sheet footer (hidden on success) -->
+          <div class="sheet-foot" id="sheetFoot">
+            <button class="link-btn" id="resetBtn">Reset</button>
+            <button class="btn-black" id="nextBtn">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /viewport -->
+  </div><!-- /phone -->
+</div>
+
+<script>
+(function(){
+  var G = [
+    "linear-gradient(135deg,#f0e4d3,#d8bf9e)",
+    "linear-gradient(135deg,#e9dccb,#c2ab8f)",
+    "linear-gradient(135deg,#f2e8dd,#cbb59b)",
+    "linear-gradient(135deg,#e4d3bf,#b59a7c)",
+    "linear-gradient(135deg,#efe6da,#d3c0a6)",
+    "linear-gradient(135deg,#e7d8c6,#bfa584)",
+    "linear-gradient(160deg,#f0e7db,#c9b092)",
+    "linear-gradient(120deg,#e2d0ba,#b8a081)"
+  ];
+
+  var artists1 = [
+    {name:"Luna Nguyen", sub:"$120 for gel set", rating:"4.94", fav:true},
+    {name:"Priya Anand", sub:"$95 for French set", rating:"4.89", fav:false},
+    {name:"Camille Rose", sub:"$150 for 3D art", rating:"4.97", fav:false}
+  ];
+  var artists2 = [
+    {name:"Sofia Marchetti", sub:"$180 for sculpture set", rating:"5.0", fav:true},
+    {name:"Mika Tanaka", sub:"$140 for chrome art", rating:"4.92", fav:false},
+    {name:"Dahlia West", sub:"$165 for hand-painted", rating:"4.96", fav:false}
+  ];
+
+  function cardHTML(a, gi){
+    return '<div class="card" data-artist="'+a.name+'">'
+      + '<div class="card-img" style="background:'+G[gi%G.length]+'">'
+      + (a.fav ? '<span class="badge-fav">Client favorite</span>' : '')
+      + '<span class="mono">TC</span>'
+      + '<button class="heart" aria-label="save"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="heart-svg"><path d="M12 20s-7-4.5-7-9.7A3.8 3.8 0 0112 6.5a3.8 3.8 0 017 3.8C19 15.5 12 20 12 20z" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" fill="none"/></svg></button>'
+      + '</div>'
+      + '<div class="card-meta">'
+      + '<div class="card-name">'+a.name+'</div>'
+      + '<div class="card-sub">'+a.sub+' · <span class="star">★</span> '+a.rating+'</div>'
+      + '</div></div>';
+  }
+
+  var c1 = document.getElementById('carousel1');
+  var c2 = document.getElementById('carousel2');
+  artists1.forEach(function(a,i){ c1.insertAdjacentHTML('beforeend', cardHTML(a,i)); });
+  artists2.forEach(function(a,i){ c2.insertAdjacentHTML('beforeend', cardHTML(a,i+3)); });
+
+  // Portfolio tiles
+  var pf = document.getElementById('portfolio');
+  for(var i=0;i<6;i++){
+    var d = document.createElement('div');
+    d.className = 'pf-tile';
+    d.style.background = G[(i+2)%G.length];
+    pf.appendChild(d);
+  }
+
+  // Services
+  var services = [
+    {name:"3D Artistry Set", sub:"$180 · 60 min", g:0},
+    {name:"Signature Gel Set", sub:"$120 · 45 min", g:3},
+    {name:"French Precision", sub:"$95 · 40 min", g:5}
+  ];
+  var sl = document.getElementById('servicesList');
+  services.forEach(function(s){
+    var row = document.createElement('div');
+    row.className = 'service-row';
+    row.innerHTML = '<div class="svc-thumb" style="background:'+G[s.g]+'"></div>'
+      + '<div class="svc-info"><div class="svc-name">'+s.name+'</div><div class="svc-sub">'+s.sub+'</div></div>'
+      + '<span class="svc-chev"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="var(--taupe)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    sl.appendChild(row);
+  });
+
+  // ---- Screen switching ----
+  var scrDiscover = document.getElementById('screen-discover');
+  var scrProfile = document.getElementById('screen-profile');
+  function show(el){
+    [scrDiscover, scrProfile].forEach(function(s){ s.classList.remove('active'); });
+    el.classList.add('active');
+  }
+
+  // Card tap -> profile
+  document.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if(e.target.closest('.heart')) return; // heart handled separately
+      var hero = document.getElementById('profHero');
+      var bg = card.querySelector('.card-img').style.background;
+      hero.style.background = bg;
+      show(scrProfile);
+      document.getElementById('profScroll').scrollTop = 0;
+    });
+  });
+
+  document.getElementById('profBack').addEventListener('click', function(){ show(scrDiscover); });
+
+  // ---- Hearts ----
+  function toggleHeart(btn){
+    var path = btn.querySelector('path');
+    var filled = btn.classList.toggle('filled');
+    if(filled){
+      path.setAttribute('fill','var(--gold)');
+      path.setAttribute('stroke','var(--gold)');
+    } else {
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke','#fff');
+    }
+  }
+  document.querySelectorAll('.card .heart').forEach(function(h){
+    h.addEventListener('click', function(e){ e.stopPropagation(); toggleHeart(h); });
+  });
+  document.getElementById('profSave').addEventListener('click', function(){
+    var p = this.querySelector('path');
+    if(this.classList.toggle('on')){ p.setAttribute('fill','var(--gold)'); p.setAttribute('stroke','var(--gold)'); }
+    else { p.setAttribute('fill','none'); p.setAttribute('stroke','var(--ink)'); }
+  });
+
+  // ---- Category tabs ----
+  document.querySelectorAll('#catTabs .cat').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('#catTabs .cat').forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+    });
+  });
+
+  // ---- Bottom nav ----
+  document.querySelectorAll('.tc-nav button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tc-nav button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+
+  // ---- Booking sheet ----
+  var sheet = document.getElementById('bookSheet');
+  var stepWhen = document.getElementById('stepWhen');
+  var stepConfirm = document.getElementById('stepConfirm');
+  var stepSuccess = document.getElementById('stepSuccess');
+  var sheetFoot = document.getElementById('sheetFoot');
+  var nextBtn = document.getElementById('nextBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var stage = 0; // 0 = when, 1 = confirm, 2 = success
+
+  var monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var selectedDay = 18;
+  var selectedTime = "Exact time";
+
+  // Build July 2026 calendar. Jul 1 2026 = Wednesday (index 3)
+  var calGrid = document.getElementById('calGrid');
+  function buildCal(){
+    calGrid.innerHTML = '';
+    var firstDow = 3; // Wednesday
+    var daysInMonth = 31;
+    for(var e=0;e<firstDow;e++){
+      var em = document.createElement('div');
+      em.className = 'cal-day empty';
+      calGrid.appendChild(em);
+    }
+    for(var d=1; d<=daysInMonth; d++){
+      var btn = document.createElement('button');
+      btn.className = 'cal-day';
+      if(d < 6) btn.classList.add('muted'); // past days
+      if(d === selectedDay) btn.classList.add('sel');
+      btn.textContent = d;
+      (function(day){
+        btn.addEventListener('click', function(){
+          if(btn.classList.contains('muted')) return;
+          calGrid.querySelectorAll('.cal-day').forEach(function(x){ x.classList.remove('sel'); });
+          btn.classList.add('sel');
+          selectedDay = day;
+        });
+      })(d);
+      calGrid.appendChild(btn);
+    }
+  }
+  buildCal();
+
+  // Segmented toggle
+  document.querySelectorAll('#segToggle button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#segToggle button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+
+  // Time chips
+  document.querySelectorAll('#timeChips .time-chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      document.querySelectorAll('#timeChips .time-chip').forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      selectedTime = c.getAttribute('data-time');
+    });
+  });
+
+  function openSheet(){
+    stage = 0;
+    stepWhen.style.display = '';
+    stepConfirm.style.display = 'none';
+    stepSuccess.style.display = 'none';
+    sheetFoot.style.display = 'flex';
+    nextBtn.textContent = 'Next';
+    sheet.classList.add('up');
+  }
+  function closeSheet(){ sheet.classList.remove('up'); }
+
+  document.getElementById('openSheet').addEventListener('click', openSheet);
+  document.getElementById('closeSheet').addEventListener('click', closeSheet);
+
+  function dateLabel(){ return monthNames[6] + ' ' + selectedDay + ', 2026'; }
+
+  nextBtn.addEventListener('click', function(){
+    if(stage === 0){
+      // -> confirm
+      document.getElementById('confDate').textContent = dateLabel();
+      document.getElementById('confTime').textContent = selectedTime;
+      stepWhen.style.display = 'none';
+      stepConfirm.style.display = '';
+      nextBtn.textContent = 'Confirm & pay';
+      stage = 1;
+    } else if(stage === 1){
+      // -> success
+      document.getElementById('successDate').textContent = dateLabel();
+      stepConfirm.style.display = 'none';
+      stepSuccess.style.display = '';
+      sheetFoot.style.display = 'none';
+      stage = 2;
+    }
+  });
+
+  resetBtn.addEventListener('click', function(){
+    if(stage === 1){
+      // back to when
+      stepConfirm.style.display = 'none';
+      stepWhen.style.display = '';
+      nextBtn.textContent = 'Next';
+      stage = 0;
+    } else {
+      // reset selections
+      selectedDay = 18; selectedTime = "Exact time";
+      buildCal();
+      document.querySelectorAll('#timeChips .time-chip').forEach(function(x){ x.classList.remove('on'); });
+      document.querySelector('#timeChips .time-chip').classList.add('on');
+    }
+  });
+})();
+</script>
