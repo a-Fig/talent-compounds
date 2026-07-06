@@ -1,4 +1,4 @@
-// Typed EN/VI dictionaries for Talent Compounds. One `Strings` shape, two
+// Typed EN/VI dictionaries for OAK. One `Strings` shape, two
 // complete implementations — this makes a missing translation a compile
 // error rather than a runtime fallback, per docs/design-language.md
 // §"Language toggle (EN / VI)".

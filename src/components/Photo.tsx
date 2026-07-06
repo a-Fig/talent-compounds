@@ -11,7 +11,7 @@ export interface PhotoProps {
 /**
  * Wraps an <img> pointed at /photos/... (public/photos, delivered by another
  * agent). On missing src or load error, falls back to a champagne gradient
- * with a serif "TC" monogram so the layout never looks broken pre-photos.
+ * with a serif "OAK" monogram so the layout never looks broken pre-photos.
  */
 export function Photo({
   src,
@@ -49,10 +49,10 @@ export function Photo({
           aria-label={alt}
         >
           <span
-            className="font-serif text-ink/25 tracking-wide"
-            style={{ fontSize: "clamp(18px, 6vmin, 44px)" }}
+            className="font-serif text-ink/25 tracking-wide whitespace-nowrap"
+            style={{ fontSize: "clamp(14px, 5vmin, 40px)" }}
           >
-            TC
+            OAK
           </span>
         </div>
       ) : (

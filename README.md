@@ -1,4 +1,6 @@
-# Talent Compounds
+# OAK — One-Of A Kind
+
+*(repo and deployment retain the working name `talent-compounds`)*
 
 **The creator economy for beauty professionals.**
 

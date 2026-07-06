@@ -1,5 +1,7 @@
 # Design Language — Locked 2026-07-06
 
+**Rename note (2026-07-06):** the product is now branded **OAK** ("One-Of A Kind"). Wordmark = serif "OAK" with a letterspaced sans "ONE OF A KIND" tagline beneath; the old "TC" monogram is superseded by an "OAK" monogram. The spec below is left as originally written (references to the old name are historical) except where noted.
+
 **Basis:** the original 4-screen mobile mockup board is the source of truth for screens, content, and hierarchy. Variant D (`demos/variant-d-airbnb-skeleton.html`) is the source of truth for interaction geometry — Airbnb's flows, layouts, and button types. Where they conflict, the mockup board wins on *what's on the screen*; Airbnb wins on *how it behaves and how tappable things look*.
 
 Reference demos: keep `variant-d-airbnb-skeleton.html` around; variants A/B/C/E are superseded.
