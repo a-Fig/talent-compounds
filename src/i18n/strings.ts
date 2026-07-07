@@ -437,7 +437,7 @@ export const vi: Strings = {
     menu: "Menu",
     filters: {
       all: "Tất cả",
-      threeDArt: "Nghệ thuật 3D",
+      threeDArt: "Vẽ 3D",
       gel: "Gel",
       french: "French",
       chrome: "Chrome",

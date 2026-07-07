@@ -16,7 +16,7 @@ export const creators: Creator[] = [
       vi: "Nghệ thuật nail cao cấp với độ chính xác chuẩn tạp chí thời trang. Từng đoạt giải với các tác phẩm 3D điêu khắc và vẽ tay tỉ mỉ — mười năm chế tác những bộ móng haute couture cho editorial, thảm đỏ, và những khách hàng muốn sở hữu điều không ai khác có được.",
     },
     tags: [
-      { en: "3D Art", vi: "Nghệ thuật 3D" },
+      { en: "3D Art", vi: "Vẽ 3D" },
       { en: "Hand Painted", vi: "Vẽ tay" },
       { en: "Luxury Gel", vi: "Gel cao cấp" },
       { en: "French", vi: "French" },
@@ -35,7 +35,7 @@ export const creators: Creator[] = [
       {
         id: "luna-svc-3d",
         creatorId: "luna-nguyen",
-        name: { en: "3D Artistry Set", vi: "Bộ móng nghệ thuật 3D" },
+        name: { en: "3D Artistry Set", vi: "Bộ nails nghệ thuật 3D" },
         durationMin: 60,
         price: 180,
         photo: "/photos/nails-01.jpg",

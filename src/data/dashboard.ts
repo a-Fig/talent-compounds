@@ -39,7 +39,7 @@ export const lunaDashboard: DashboardData = {
     },
     {
       id: "act-2",
-      label: { en: "Booking Completed — 3D Artistry Set", vi: "Hoàn tất lịch hẹn — Bộ móng nghệ thuật 3D" },
+      label: { en: "Booking Completed — 3D Artistry Set", vi: "Hoàn tất lịch hẹn — Bộ nails nghệ thuật 3D" },
       amount: 180.0,
       source: { en: "Luna Nguyen Studio", vi: "Luna Nguyen Studio" },
       photo: "/photos/nails-01.jpg",
