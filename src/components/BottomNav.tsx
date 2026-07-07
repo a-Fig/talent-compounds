@@ -17,8 +17,12 @@ export interface BottomNavProps {
   className?: string;
 }
 
-function iconStroke(active: boolean) {
-  return active ? "#D4B98A" : "#A89A8B";
+// currentColor lets these icons pick up text-gold/text-taupe (both
+// var-backed, so they re-theme automatically under .theme-studio) via the
+// wrapping <span>'s className, rather than hardcoding a hex that would be
+// wrong on the dark side.
+function iconStroke(_active: boolean) {
+  return "currentColor";
 }
 
 const clientItems: NavItem[] = [
@@ -72,7 +76,7 @@ const clientItems: NavItem[] = [
   },
   {
     key: "profile",
-    href: "/dashboard",
+    href: "/account",
     icon: (active) => (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
         <circle cx="11" cy="7.5" r="3.5" stroke={iconStroke(active)} strokeWidth="1.6" />
@@ -166,8 +170,9 @@ const creatorItems: NavItem[] = [
 /**
  * Two variants: client tabs (Discover/Bookings/Messages/Saved/Profile) and
  * creator tabs (Home/Bookings/Clients/Sales/Menu). Profile routes to
- * /dashboard (v0's entry point into the creator side). Active state gold.
- * If `activeKey` is omitted, it's derived from the current route.
+ * /account (client-side, see Account.tsx); the Account screen's crossover
+ * CTA is the only entry point into /dashboard. Active state gold. If
+ * `activeKey` is omitted, it's derived from the current route.
  */
 export function BottomNav({ variant, activeKey, className = "" }: BottomNavProps) {
   const navigate = useNavigate();
@@ -177,17 +182,21 @@ export function BottomNav({ variant, activeKey, className = "" }: BottomNavProps
   const labels: Record<string, string> =
     variant === "client" ? t.nav.client : t.nav.creator;
 
+  // Creator sub-routes (/dashboard/bookings, /dashboard/clients, ...) map
+  // 1:1 to bottom-nav keys; /dashboard itself (no sub-path) is "home".
+  const creatorSubRoute = location.pathname.match(/^\/dashboard\/([^/]+)/)?.[1];
+
   const derivedKey =
     activeKey ??
     (variant === "client"
       ? location.pathname === "/"
         ? "discover"
-        : location.pathname.startsWith("/dashboard")
+        : location.pathname === "/account"
         ? "profile"
         : ""
       : location.pathname === "/dashboard"
       ? "home"
-      : "");
+      : creatorSubRoute ?? "");
 
   return (
     <nav
@@ -199,14 +208,12 @@ export function BottomNav({ variant, activeKey, className = "" }: BottomNavProps
           <button
             key={item.key}
             onClick={() => navigate(item.href)}
-            className="flex-1 flex flex-col items-center gap-1 px-1.5 py-1"
+            className={`flex-1 flex flex-col items-center gap-1 px-1.5 py-1 active:opacity-70 transition-opacity motion-reduce:transition-none ${
+              active ? "text-gold" : "text-taupe"
+            }`}
           >
             {item.icon(active)}
-            <span
-              className={`text-[10px] font-semibold tracking-wide ${
-                active ? "text-gold" : "text-taupe"
-              }`}
-            >
+            <span className="text-[10px] font-semibold tracking-wide">
               {labels[item.key]}
             </span>
           </button>

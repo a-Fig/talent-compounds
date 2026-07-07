@@ -40,16 +40,12 @@ export function Photo({
     >
       {showFallback ? (
         <div
-          className="absolute inset-0 flex items-center justify-center"
-          style={{
-            background:
-              "linear-gradient(135deg, #f0e4d3 0%, #d8bf9e 100%)",
-          }}
+          className="absolute inset-0 flex items-center justify-center champagne-gradient"
           role="img"
           aria-label={alt}
         >
           <span
-            className="font-serif text-ink/25 tracking-wide whitespace-nowrap"
+            className="font-serif tracking-wide whitespace-nowrap champagne-gradient-monogram"
             style={{ fontSize: "clamp(14px, 5vmin, 40px)" }}
           >
             OAK

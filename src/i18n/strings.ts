@@ -117,6 +117,8 @@ export interface Strings {
   dashboard: {
     backToDiscover: string;
     welcomeBack: string;
+    studioBadge: string; // small gold letterspaced "STUDIO" badge near the greeting
+    exitStudio: string; // aria-label for the header's circular exit-to-client icon button
     tabs: {
       overview: string;
       analytics: string;
@@ -137,7 +139,41 @@ export interface Strings {
       analytics: { title: string; description: string };
       payouts: { title: string; description: string };
       tools: { title: string; description: string };
+      bookings: { title: string; description: string };
+      clients: { title: string; description: string };
+      sales: { title: string; description: string };
     };
+  };
+
+  studioMenu: {
+    title: string; // screen heading, e.g. "Menu"
+    profileSubtitle: string; // small label under the creator name, e.g. "Creator"
+    rows: {
+      editProfile: string;
+      services: string;
+      availability: string;
+      payoutSettings: string;
+      notifications: string;
+      helpCenter: string;
+    };
+    crossoverTitle: string; // "OAK Client" style heading on the light crossover card
+    crossoverBody: string; // "See the app the way your clients do."
+    switchToClient: string; // button label "Switch to client view"
+  };
+
+  account: {
+    title: string; // serif screen title "Profile"
+    guestName: string; // "Tyler"
+    guestSubtitle: string; // "Guest"
+    rows: {
+      settings: string;
+      paymentMethods: string;
+      help: string;
+    };
+    studioBadge: string; // small gold letterspaced "STUDIO" badge on the crossover card
+    studioCardTitle: string; // "OAK Studio"
+    studioCardBody: string; // "Manage your services, earnings, and clients."
+    switchToStudio: string; // button label "Switch to OAK Studio"
   };
 
   comingSoon: {
@@ -267,6 +303,8 @@ export const en: Strings = {
   dashboard: {
     backToDiscover: "Back to Discover",
     welcomeBack: "Welcome back,",
+    studioBadge: "STUDIO",
+    exitStudio: "Exit to client view",
     tabs: {
       overview: "Overview",
       analytics: "Analytics",
@@ -296,7 +334,50 @@ export const en: Strings = {
         title: "Your creator toolkit",
         description: "Scheduling, promos, and studio tools will land in this tab.",
       },
+      bookings: {
+        title: "Bookings, all in one place",
+        description: "Upcoming and past appointments will land here once scheduling goes live.",
+      },
+      clients: {
+        title: "Your client list",
+        description: "Client profiles, history, and notes are coming soon.",
+      },
+      sales: {
+        title: "Sales at a glance",
+        description: "A breakdown of design sales, courses, and products is on its way.",
+      },
     },
+  },
+
+  studioMenu: {
+    title: "Menu",
+    profileSubtitle: "Creator",
+    rows: {
+      editProfile: "Edit profile",
+      services: "Services & pricing",
+      availability: "Availability",
+      payoutSettings: "Payout settings",
+      notifications: "Notifications",
+      helpCenter: "Help center",
+    },
+    crossoverTitle: "OAK Client",
+    crossoverBody: "See the app the way your clients do.",
+    switchToClient: "Switch to client view",
+  },
+
+  account: {
+    title: "Profile",
+    guestName: "Tyler",
+    guestSubtitle: "Guest",
+    rows: {
+      settings: "Settings",
+      paymentMethods: "Payment methods",
+      help: "Help",
+    },
+    studioBadge: "STUDIO",
+    studioCardTitle: "OAK Studio",
+    studioCardBody: "Manage your services, earnings, and clients.",
+    switchToStudio: "Switch to OAK Studio",
   },
 
   comingSoon: {
@@ -426,6 +507,8 @@ export const vi: Strings = {
   dashboard: {
     backToDiscover: "Về trang Khám phá",
     welcomeBack: "Chào mừng trở lại,",
+    studioBadge: "STUDIO",
+    exitStudio: "Thoát sang chế độ khách hàng",
     tabs: {
       overview: "Tổng quan",
       analytics: "Phân tích",
@@ -455,7 +538,50 @@ export const vi: Strings = {
         title: "Bộ công cụ của nghệ sĩ",
         description: "Lên lịch, khuyến mãi và công cụ studio sẽ xuất hiện tại mục này.",
       },
+      bookings: {
+        title: "Lịch hẹn, gọn trong một nơi",
+        description: "Các lịch hẹn sắp tới và đã qua sẽ hiển thị tại đây khi tính năng đặt lịch ra mắt.",
+      },
+      clients: {
+        title: "Danh sách khách hàng",
+        description: "Hồ sơ khách hàng, lịch sử và ghi chú sẽ sớm ra mắt.",
+      },
+      sales: {
+        title: "Doanh thu, nhìn một cái là rõ",
+        description: "Bảng phân tích doanh số thiết kế, khóa học và sản phẩm đang được hoàn thiện.",
+      },
     },
+  },
+
+  studioMenu: {
+    title: "Menu",
+    profileSubtitle: "Nghệ sĩ",
+    rows: {
+      editProfile: "Chỉnh sửa hồ sơ",
+      services: "Dịch vụ & giá",
+      availability: "Lịch trống",
+      payoutSettings: "Cài đặt thanh toán",
+      notifications: "Thông báo",
+      helpCenter: "Trung tâm trợ giúp",
+    },
+    crossoverTitle: "OAK Khách hàng",
+    crossoverBody: "Xem ứng dụng theo góc nhìn của khách hàng.",
+    switchToClient: "Chuyển sang chế độ khách hàng",
+  },
+
+  account: {
+    title: "Hồ sơ",
+    guestName: "Tyler",
+    guestSubtitle: "Khách",
+    rows: {
+      settings: "Cài đặt",
+      paymentMethods: "Phương thức thanh toán",
+      help: "Trợ giúp",
+    },
+    studioBadge: "STUDIO",
+    studioCardTitle: "OAK Studio",
+    studioCardBody: "Quản lý dịch vụ, thu nhập và khách hàng của bạn.",
+    switchToStudio: "Chuyển sang OAK Studio",
   },
 
   comingSoon: {

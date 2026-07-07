@@ -4,19 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#0B0B0C",
-        tan: "#F0E9DC",
-        cream: "#FAF6EE",
-        gold: "#D4B98A",
-        taupe: "#A89A8B",
+        // RGB-triplet CSS variables (defined in src/index.css) behind every
+        // color token, so a wrapper class (`.theme-studio`) can swap the
+        // whole palette without touching a single component. The
+        // `<alpha-value>` placeholder is substituted by Tailwind at build
+        // time, which is what keeps opacity modifiers like `text-ink/60`
+        // working exactly as before.
+        ink: "rgb(var(--color-ink) / <alpha-value>)",
+        tan: "rgb(var(--color-tan) / <alpha-value>)",
+        cream: "rgb(var(--color-cream) / <alpha-value>)",
+        gold: "rgb(var(--color-gold) / <alpha-value>)",
+        taupe: "rgb(var(--color-taupe) / <alpha-value>)",
       },
       fontFamily: {
         serif: ['"Playfair Display"', "Georgia", "serif"],
         sans: ["Inter", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 6px 22px rgba(11,11,12,.08)",
-        "soft-sm": "0 2px 10px rgba(11,11,12,.06)",
+        // Also var-backed so Studio's dark-elevated cards get a stronger
+        // shadow automatically (see .theme-studio in src/index.css).
+        soft: "var(--shadow-soft)",
+        "soft-sm": "var(--shadow-soft-sm)",
       },
       borderRadius: {
         card: "16px",

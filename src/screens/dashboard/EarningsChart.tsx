@@ -21,9 +21,16 @@ const Y_TICKS = [0, 3000, 6000, 9000];
  * taupe gridlines, $ y-axis labels, sparse x-axis date labels, a gold dot on
  * the last point, and an optional soft gold gradient fill under the line.
  * No chart library; this is the screen's craft moment per design-language.md.
+ *
+ * This chart only ever renders inside the Studio (dark) shell, so gridlines/
+ * labels are pulled from the taupe/cream CSS variables (not hardcoded hexes)
+ * so they read correctly against the dark ground, and the gold fill leans in
+ * harder on dark per docs/design-language.md ("the gold chart on dark should
+ * look BETTER than light").
  */
 export function EarningsChart({ data, className = "" }: EarningsChartProps) {
   const { lang, t } = useLanguage();
+  const gold = "#D4B98A"; // unchanged across themes — the shared thread
   const { linePath, areaPath, points, maxY } = useMemo(() => {
     const maxVal = Math.max(...data.map((d) => d.value), Y_TICKS[Y_TICKS.length - 1]);
     // Round up to the nearest 1000 above the highest tick/value for headroom.
@@ -92,12 +99,15 @@ export function EarningsChart({ data, className = "" }: EarningsChartProps) {
       >
         <defs>
           <linearGradient id="earningsFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#D4B98A" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#D4B98A" stopOpacity="0" />
+            {/* Dark ground makes the gold fill read richer at a higher stop
+                opacity than the light card ever needed. */}
+            <stop offset="0%" stopColor={gold} stopOpacity="0.4" />
+            <stop offset="100%" stopColor={gold} stopOpacity="0" />
           </linearGradient>
         </defs>
 
-        {/* Faint horizontal gridlines + y-axis labels */}
+        {/* Faint horizontal gridlines + y-axis labels — taupe var, not a
+            hardcoded hex, so they read correctly on the dark ground. */}
         {Y_TICKS.map((tick) => {
           const y = PAD_T + innerH - (tick / maxY) * innerH;
           return (
@@ -107,8 +117,8 @@ export function EarningsChart({ data, className = "" }: EarningsChartProps) {
                 y1={y}
                 x2={VIEW_W - PAD_R}
                 y2={y}
-                stroke="#A89A8B"
-                strokeOpacity="0.22"
+                stroke="rgb(var(--color-taupe))"
+                strokeOpacity="0.3"
                 strokeWidth="1"
               />
               <text
@@ -117,7 +127,7 @@ export function EarningsChart({ data, className = "" }: EarningsChartProps) {
                 textAnchor="end"
                 dominantBaseline="middle"
                 fontSize="9"
-                fill="#A89A8B"
+                fill="rgb(var(--color-taupe))"
               >
                 {tick === 0 ? "$0" : `$${tick / 1000}K`}
               </text>
@@ -133,18 +143,26 @@ export function EarningsChart({ data, className = "" }: EarningsChartProps) {
           <path
             d={linePath}
             fill="none"
-            stroke="#D4B98A"
+            stroke={gold}
             strokeWidth="2.25"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         )}
 
-        {/* Gold-filled dot on the last point */}
+        {/* Gold-filled dot on the last point — ring stroke uses the
+            surface/cream var so it "sits on" the card in either theme. */}
         {last && (
           <>
-            <circle cx={last.x} cy={last.y} r="7" fill="#D4B98A" fillOpacity="0.22" />
-            <circle cx={last.x} cy={last.y} r="3.5" fill="#D4B98A" stroke="#FAF6EE" strokeWidth="1.5" />
+            <circle cx={last.x} cy={last.y} r="7" fill={gold} fillOpacity="0.28" />
+            <circle
+              cx={last.x}
+              cy={last.y}
+              r="3.5"
+              fill={gold}
+              stroke="rgb(var(--color-cream))"
+              strokeWidth="1.5"
+            />
           </>
         )}
 
@@ -160,7 +178,7 @@ export function EarningsChart({ data, className = "" }: EarningsChartProps) {
               y={VIEW_H - 6}
               textAnchor={anchor}
               fontSize="9"
-              fill="#A89A8B"
+              fill="rgb(var(--color-taupe))"
             >
               {p.date[lang]}
             </text>

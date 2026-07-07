@@ -2,12 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Color tokens live as "R G B" triplets (no `rgb()` wrapper) so Tailwind can
+ * compose them as `rgb(var(--color-x) / <alpha-value>)` in tailwind.config.js
+ * — that's what lets opacity modifiers like `text-ink/60` keep working.
+ * `.theme-studio` (applied to the app column for /dashboard* routes, see
+ * App.tsx) redefines the same variable names to the dark palette from
+ * docs/design-language.md §"Two-app split" — every component that consumes
+ * the Tailwind color classes re-themes for free, no component-level branching.
+ */
 :root {
-  --ink: #0b0b0c;
-  --tan: #f0e9dc;
-  --cream: #faf6ee;
-  --gold: #d4b98a;
-  --taupe: #a89a8b;
+  --color-ink: 11 11 12; /* #0B0B0C */
+  --color-tan: 240 233 220; /* #F0E9DC */
+  --color-cream: 250 246 238; /* #FAF6EE */
+  --color-gold: 212 185 138; /* #D4B98A */
+  --color-taupe: 168 154 139; /* #A89A8B */
+
+  --shadow-soft: 0 6px 22px rgba(11, 11, 12, 0.08);
+  --shadow-soft-sm: 0 2px 10px rgba(11, 11, 12, 0.06);
+}
+
+/* Creator Studio — dark-luxe identity, see docs/design-language.md
+   §"Two-app split" token table. Gold is unchanged: the shared thread. */
+.theme-studio {
+  --color-ink: 242 239 233; /* #F2EFE9 — text (was near-black, now near-white) */
+  --color-tan: 16 16 18; /* #101012 — ground */
+  --color-cream: 26 26 29; /* #1A1A1D — surface (cards/sheets) */
+  --color-gold: 212 185 138; /* #D4B98A — unchanged */
+  --color-taupe: 142 132 120; /* #8E8478 — secondary text/icons */
+
+  /* Dark surfaces need a stronger, darker shadow to read as elevated (a
+     light-mode shadow all but disappears against a near-black ground). */
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --shadow-soft-sm: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -28,10 +55,26 @@ body,
 }
 
 body {
-  background: var(--tan);
-  color: var(--ink);
+  background: rgb(var(--color-tan));
+  color: rgb(var(--color-ink));
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+}
+
+/* Theme boundaries switch instantly (no transition on the ground itself —
+   only interactive elements get transitions, per design-language.md
+   §Interaction rules), but give the app column's background a smooth color
+   swap since it can be crossed via client-side navigation (crossover CTAs)
+   rather than a hard reload. */
+.theme-studio,
+.app-column {
+  transition: background-color 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-studio,
+  .app-column {
+    transition: none;
+  }
 }
 
 /* Hide scrollbars on horizontal carousels while staying scrollable */
@@ -41,4 +84,21 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Photo fallback (src/components/Photo.tsx): champagne gradient + "OAK"
+   monogram, used on both client and studio sides — needs its own dark
+   variant so a missing-photo slot never looks like a light-mode leak on a
+   dark screen. */
+.champagne-gradient {
+  background: linear-gradient(135deg, #f0e4d3 0%, #d8bf9e 100%);
+}
+.champagne-gradient-monogram {
+  color: rgba(11, 11, 12, 0.25);
+}
+.theme-studio .champagne-gradient {
+  background: linear-gradient(135deg, #2a2620 0%, #3a3226 100%);
+}
+.theme-studio .champagne-gradient-monogram {
+  color: rgba(212, 185, 138, 0.4);
 }
