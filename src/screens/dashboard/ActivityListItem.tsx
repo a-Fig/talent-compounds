@@ -15,7 +15,7 @@ export function ActivityListItem({ row, showDivider }: ActivityListItemProps) {
   return (
     <div
       className={`flex items-center gap-3 py-3 ${
-        showDivider ? "border-b border-ink/8" : ""
+        showDivider ? "border-b border-ink/10" : ""
       }`}
     >
       <div className="w-12 h-12 flex-shrink-0">

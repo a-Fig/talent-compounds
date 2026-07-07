@@ -76,7 +76,7 @@ export function StudioMenu() {
             </svg>
           }
         />
-        <div className="border-t border-ink/8" />
+        <div className="border-t border-ink/10" />
         <MenuRow
           label={t.studioMenu.rows.services}
           icon={
@@ -86,7 +86,7 @@ export function StudioMenu() {
             </svg>
           }
         />
-        <div className="border-t border-ink/8" />
+        <div className="border-t border-ink/10" />
         <MenuRow
           label={t.studioMenu.rows.availability}
           icon={
@@ -96,7 +96,7 @@ export function StudioMenu() {
             </svg>
           }
         />
-        <div className="border-t border-ink/8" />
+        <div className="border-t border-ink/10" />
         <MenuRow
           label={t.studioMenu.rows.payoutSettings}
           icon={
@@ -106,7 +106,7 @@ export function StudioMenu() {
             </svg>
           }
         />
-        <div className="border-t border-ink/8" />
+        <div className="border-t border-ink/10" />
         <MenuRow
           label={t.studioMenu.rows.notifications}
           icon={
@@ -121,7 +121,7 @@ export function StudioMenu() {
             </svg>
           }
         />
-        <div className="border-t border-ink/8" />
+        <div className="border-t border-ink/10" />
         <MenuRow
           label={t.studioMenu.rows.helpCenter}
           icon={

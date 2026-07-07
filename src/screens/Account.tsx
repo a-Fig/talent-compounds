@@ -78,7 +78,7 @@ export function Account() {
             </svg>
           }
         />
-        <div className="border-t border-ink/8" />
+        <div className="border-t border-ink/10" />
         <MenuRow
           label={t.account.rows.paymentMethods}
           icon={
@@ -88,7 +88,7 @@ export function Account() {
             </svg>
           }
         />
-        <div className="border-t border-ink/8" />
+        <div className="border-t border-ink/10" />
         <MenuRow
           label={t.account.rows.help}
           icon={

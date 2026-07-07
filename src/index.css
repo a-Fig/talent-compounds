@@ -77,6 +77,15 @@ body {
   }
 }
 
+/* Keyboard focus: a gold ring on every surface. The UA default outline is
+   near-invisible on the Studio's #101012 ground; gold reads on both themes
+   (it's the one token the palettes share). Mouse/touch stay ring-free via
+   :focus-visible. */
+:focus-visible {
+  outline: 2px solid rgb(var(--color-gold));
+  outline-offset: 2px;
+}
+
 /* Hide scrollbars on horizontal carousels while staying scrollable */
 .no-scrollbar {
   scrollbar-width: none;
